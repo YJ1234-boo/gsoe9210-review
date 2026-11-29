@@ -157,6 +157,23 @@ td.l,th.l{text-align:left}
 .sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .sheet .box{font-size:.92rem}
 
+
+/* 中英切换：both = 英文题面在上、中文在下（中文省去重复的表格）；en / zh = 只显示一种 */
+:root[data-lang="en"] .l-zh,:root[data-lang="en"] .zh-sub,:root[data-lang="zh"] .l-en,:root[data-lang="zh"] .zh-sub,:root:not([data-lang="zh"]) .zh-full{display:none}
+.zh-sub{font-weight:400;font-size:.9rem;color:var(--ink-3);border-left:2px solid var(--line-2);padding-left:10px}
+.zh-sub .tw{display:none}
+.en-stem{display:flex;flex-direction:column;gap:8px}
+.ot{display:flex;flex-direction:column}
+:root:not([data-lang]) .ot .l-zh,:root[data-lang="both"] .ot .l-zh{font-size:.85rem;color:var(--ink-3)}
+:root:not([data-lang]) .qh .l-zh,:root[data-lang="both"] .qh .l-zh{display:none}
+.lessons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lessons .note{width:100%}
+.concept{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-size:.78rem;font-weight:600;letter-spacing:0;line-height:1.5;text-transform:none;max-width:100%}
+:root[data-mode="dark"] .concept{color:var(--accent)}
+.concept:hover{text-decoration:none;box-shadow:0 0 0 1px var(--accent-line)}
+.concept .cn{font-variant-numeric:tabular-nums;opacity:.75}
+:root:not([data-lang]) .concept .l-zh,:root[data-lang="both"] .concept .l-zh{display:none}
+.qh .concept{margin-left:auto}
 @media (max-width:900px){
   .wrap{grid-template-columns:minmax(0,1fr)}
   .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
@@ -177,6 +194,9 @@ td.l,th.l{text-align:left}
     <nav class="nav" id="nav"></nav>
     <div class="total">
       <div id="totalTxt">已做 0 / 0 题</div>
+      <div class="btns" role="group" aria-label="题目语言 Language">
+        <button class="chip" data-lang="both">中英</button><button class="chip" data-lang="en">EN</button><button class="chip" data-lang="zh">中</button>
+      </div>
       <div class="btns">
         <button class="chip" id="hideDone" aria-pressed="false">只看没做对的</button>
         <button class="chip" id="resetBtn">清空记录</button>
@@ -189,7 +209,7 @@ td.l,th.l{text-align:left}
     <header class="hero" id="top">
       <div class="eyebrow">GSOE9210 · Final Exam</div>
       <h2>学完就上考场</h2>
-      <p class="lede">知识点以 <a href="./">本站</a> 第 1–10 周的内容为底本，压缩成考试要用的部分。每个模块按 <b>2022 / 2023 / 2024 三套期末真题（共 122 道选择题）</b> 的出题频率标了重要程度，后面接一组和真题同结构、换了数字的练习题。点选项即判分，附完整解析。</p>
+      <p class="lede">知识点以 <a href="./">本站</a> 第 1–10 周的内容为底本，压缩成考试要用的部分。每个模块按 <b>2022 / 2023 / 2024 三套期末真题（共 122 道选择题）</b> 的出题频率标了重要程度，后面接一组和真题同结构、换了数字的练习题。点选项即判分，附完整解析。题目有英文版（左侧切换「中英 / EN / 中」，和复习站的设置同步），每道题右上角的蓝色标签可以跳到复习站里对应的概念课。</p>
       <p class="note">期末全是单选题，约 40 题。很多题组三年几乎原样重复，五星模块请练到闭眼都能做对。</p>
     </header>
 
@@ -544,6 +564,125 @@ var MODS=[
 }
 ];
 
+// ---------- 英文题面与概念页链接 ----------
+var BASE='./';
+var LES={
+ 'w0-l3':['∑.3','直线、交点与“较小的那条”','Lines and intersections'],
+ 'w2-l2':['2.2','乐观、悲观和折中：MaxiMax、Maximin、Hurwicz','MaxiMax, Maximin and Hurwicz'],
+ 'w2-l3':['2.3','遗憾和“等可能”：miniMax Regret 与 Laplace','Regret and insufficient reason'],
+ 'w2-l4':['2.4','多步决策：在树上回推，再把树压成表','Multi-stage decisions, strategies and normalisation'],
+ 'w2-l5':['2.5','把行动画成点：无差别、占优与可容许','Indifference, dominance and admissibility'],
+ 'w3-l2':['3.2','找最好的混合：Maximin 混合策略','Mixture analysis'],
+ 'w3-l3':['3.3','更多行动的混合、遗憾，以及被混合“打败”的行动','Mixing many strategies; mixtures and dominance'],
+ 'w4-l1':['4.1','从“可能”到“多可能”：期望值','Introducing likelihoods'],
+ 'w4-l2':['4.2','Bayes 值、Bayes 行动，和概率图','Bayes decisions'],
+ 'w4-l4':['4.4','Bayes、Maximin 与混合','Bayes, ignorance and mixing'],
+ 'w5-l2':['5.2','确定性等价与风险溢价','Risk preference metrics'],
+ 'w5-l3':['5.3','效用：把“真正的偏好”变成数','Utility: overall preference'],
+ 'w5-l4':['5.4','曲线的形状就是风险态度','The geometry of risk preference'],
+ 'w7-l1':['7.1','完全信息值多少钱','The role of information'],
+ 'w7-l2':['7.2','条件概率与 Bayes 定理','Updating beliefs: Bayes’s theorem'],
+ 'w7-l3':['7.3','不完美的信息值多少钱','Imperfect information'],
+ 'w8-l4':['8.4','零和博弈，以及用占优把博弈化简','Solving games: dominance'],
+ 'w9-l1':['9.1','迭代占优','Iterated dominance'],
+ 'w9-l2':['9.2','最优反应与均衡','Best response and equilibrium'],
+ 'w9-l3':['9.3','鞍点与博弈的值','Saddle points; the value of a game'],
+ 'w9-l4':['9.4','非零和：囚徒困境与 Pareto 最优','Non-zero-sum games: cooperation'],
+ 'w9-l5':['9.5','信念、混合策略','Beliefs and mixed strategies']
+};
+var MEN={rules:'Decision rules & decision trees',mix:'Mixed strategies (two actions A, B)',nash:'Non-zero-sum games: Nash equilibria & Pareto optimality',util:'Normalised utility & inferring preferences',zs:'Zero-sum games: dominance & saddle points',ce:'Certainty equivalent & risk premium',bayes:'Bayesian updating & value of information',risk:'Bayes decisions & probability modelling'};
+var MLK={rules:['w2-l2','w2-l3','w2-l4'],mix:['w3-l2','w3-l3','w0-l3'],nash:['w9-l2','w9-l4','w9-l5'],util:['w5-l3','w5-l4'],zs:['w8-l4','w9-l1','w9-l3'],ce:['w5-l2','w5-l4'],bayes:['w7-l1','w7-l2','w7-l3'],risk:['w4-l1','w4-l2','w4-l4']};
+var QLK={rules:['w2-l2','w2-l3','w2-l2','w2-l2','w2-l4','w2-l4','w2-l4','w2-l4','w2-l4','w2-l2','w2-l2','w2-l3'],
+ mix:['w2-l5','w3-l2','w3-l2','w3-l2','w3-l2','w3-l3','w3-l2','w3-l3'],
+ nash:['w9-l2','w9-l2','w9-l2','w9-l4','w8-l4','w9-l5','w9-l5'],
+ util:['w5-l3','w5-l3','w5-l4','w5-l2','w5-l3','w5-l3'],
+ zs:['w8-l4','w8-l4','w9-l3','w9-l3','w9-l3','w9-l3','w9-l3'],
+ ce:['w5-l2','w5-l2','w5-l2','w5-l3','w5-l4','w5-l2','w5-l4'],
+ bayes:['w4-l1','w7-l1','w7-l2','w7-l3','w7-l3','w7-l2'],
+ risk:['w4-l1','w4-l1','w4-l1','w4-l4']};
+var R5=['A only','B only','both A and B','a proper mixture of A and B','inconclusive'];
+var FR=['(b₁−b₂) : (a₂−a₁)','(a₂−a₁) : (b₁−b₂)','(a₂−b₂) : (b₁−a₁)','(b₁−a₁) : (a₂−b₂)'];
+var PF=['p = 1/4','p = 1/3','p = 1/2','p = 2/3','p = 3/4'];
+var ABC=['A only','B only','C only'];
+var EN={
+ rules:[
+  ['Consider the decision table below (payoffs, larger is better; three states with unknown likelihoods):{T}Using Maximin, the preferred action is:',['A, value 2','B, value 3','C, value 10','either A or B','inconclusive']],
+  ['Same table. Choosing A is consistent with which decision rule?',['Maximin','MaxiMax','Hurwicz’s rule with optimism index α = 1/4','Savage’s miniMax Regret','none of the above']],
+  ['Same table. Under Hurwicz’s rule an agent strictly prefers A over all the other actions. What may be said about their optimism index α?',['α &lt; 1/3','1/3 &lt; α &lt; 1/2','α &gt; 1/2','α could have any value in [0, 1]','α could have no value in [0, 1]']],
+  ['Same table, but action B is no longer available and α is unknown. According to Hurwicz’s rule, which of the remaining actions would be chosen?',['A only','C only','both A and C','neither A nor C','inconclusive']],
+  ['An insurer has offered Mia an out-of-court settlement of $20K. She may (1) accept it now, or (2) hire a lawyer to negotiate, in which case the insurer may raise its offer to $40K (which she would accept) or keep it at $20K. If the offer is not raised, she can accept the $20K or sue: if she wins the payout is $60K, if she loses it is $0. Ignore legal fees.<br>The policy “negotiate; if the insurer doesn’t raise its offer, accept $20K” is consistent with which decision rule(s)?',['MaxiMax only','Maximin only','Savage’s miniMax Regret only','both Maximin and miniMax Regret','none of the above']],
+  ['Same problem. The policy “negotiate; if the insurer doesn’t raise its offer, sue” is consistent with which decision rule(s)?',['MaxiMax only','Maximin only','Savage’s miniMax Regret only','both MaxiMax and miniMax Regret','none of the above']],
+  ['Same problem. If Mia uses Hurwicz’s rule with optimism index α = 2/5, what is the value of her preferred policy?',null],
+  ['Same problem. If Mia follows Savage’s miniMax Regret rule, what would her policy be worth in terms of (maximum) regret?',null],
+  ['Same problem. The lawyer charges a fixed fee $f whenever Mia negotiates, and she follows miniMax Regret. What is the maximum fee for which she would still not simply accept the $20K offer?',null],
+  ['The table below shows purchasing costs (smaller is better):{T}Using Maximin (best outcome in the worst case), which supplier should be chosen?',['A, value 10','A, value 14','B, value 12','B, value 11','either A or B, both 12']],
+  ['Both bus stops are a 5-minute walk away. Bus A comes every 10 minutes and takes 30 minutes; bus B comes every 20 minutes and takes 22 minutes. Which choice ensures the best door-to-door time in the worst possible case?',['take A, 45 minutes','take B, 47 minutes','take A, 40 minutes','take B, 37 minutes','either bus, same time']],
+  ['Same buses. Applying the principle of insufficient reason to waiting times (uniform over the interval, so use the average wait), which alternative is preferred?',['take A, 40 minutes','take B, 37 minutes','take A, 45 minutes','take B, 42 minutes','either bus, same time']]
+ ],
+ mix:[
+  ['Actions A and B pay a₁, a₂ and b₁, b₂ in states s₁, s₂; mixtures are allowed. If a₁ &gt; b₁ and a₂ &gt; b₂ and one uses Maximin, the preferred action(s) would be:',R5],
+  ['If a₁ &lt; a₂, b₁ &lt; b₂ and a₁ &lt; b₁, and one uses Maximin, the preferred action(s) would be:',R5],
+  ['If all we know is a₁ &lt; a₂ and b₁ &lt; b₂, and one uses Maximin, the preferred action(s) would be:',R5],
+  ['If a₁ &lt; b₂ &lt; a₂ &lt; b₁, and one uses Maximin, the preferred action(s) would be:',R5],
+  ['With the same outcomes (a₁ &lt; b₂ &lt; a₂ &lt; b₁), what ratio of A to B gives the best mixture under Maximin?',FR.concat(['inconclusive'])],
+  ['With the same outcomes, but using miniMax Regret, what ratio of A to B gives the most preferred mixture?',FR.concat(['B only'])],
+  ['A = (2, 8) and B = (7, 3) (payoffs in s₁, s₂). Under Maximin, which proportion μ of A is optimal, and what value does it guarantee?',['μ = 0.4, value 5','μ = 0.5, value 5','μ = 0.5, value 5.5','μ = 0.6, value 4.5','B only, value 3']],
+  ['Same A = (2, 8), B = (7, 3). Under miniMax Regret, which proportion μ of A is optimal, and what is the maximum regret?',['μ = 0.4, regret 2','μ = 0.5, regret 2.5','μ = 0.5, regret 5','μ = 0.3, regret 1.5','A only, regret 5']]
+ ],
+ nash:[
+  ['The questions in this section refer to the two-player game matrices below (payoffs are row, column):{T}Which of A, B or C has a unique pure-strategy equilibrium?',ABC.concat(['A and C only','none of them'])],
+  ['Same matrices. Which of A, B or C has no pure-strategy equilibrium?',ABC.concat(['A and B only','none of them'])],
+  ['Same matrices. Which of A, B or C has multiple distinct pure-strategy equilibria?',ABC.concat(['A and C only','none of them'])],
+  ['Same matrices. Among those that have pure-strategy equilibria, in which are all the pure-strategy equilibria Pareto optimal?',['A only','C only','A and C only','none of them','B only']],
+  ['Same matrices. Which of them contain a strictly dominated strategy?',ABC.concat(['A and C only','none of them'])],
+  ['The column player’s payoffs are shown below (the row player chooses P or Q):{T}If the row player plays a mixed strategy of P and Q in the ratio 1 : 3, which strategy should the column player play?',['b₁','b₂','indifferent between b₁ and b₂','a 1 : 3 mixture of b₁ and b₂','cannot be determined']],
+  ['Same payoffs. For what probability p of P is the column player indifferent between b₁ and b₂?',PF]
+ ],
+ util:[
+  ['The state probabilities are P(s₁) = 1/4, P(s₂) = 1/2, P(s₃) = 1/4; payoffs are in dollars:{T}Lin is indifferent between $100 for certain and a lottery with a 70% chance of $120 and a 30% chance of $80. With u($80) = 0 and u($120) = 1, what is Lin’s normalised utility for $100?',null],
+  ['Lin is also indifferent between $90 for certain and [40% : $120 ; 60% : $80], and between $110 for certain and [90% : $120 ; 10% : $80]. Which action should Lin choose?',['X only','Y only','Z only','either X or Y','either X or Z']],
+  ['What is Lin’s attitude towards risk?',['risk-averse','risk-neutral','risk-seeking','cannot be determined']],
+  ['Approximating Lin’s utility function by a piece-wise linear function, which range best estimates Lin’s risk premium (rp) for Z?',null],
+  ['All we know about Kai (also u($80) = 0, u($120) = 1) is that he prefers $100 for certain over a lottery with a 65% chance of $120 and a 35% chance of $80. Let X be $100 for certain and W a lottery with a 70% chance of $120, otherwise $80. Then we know that Kai:',['definitely prefers X','definitely prefers W','is indifferent between X and W','we cannot definitely determine which is preferred','prefers neither']],
+  ['Kai also prefers [85% : $120 ; 15% : $80] over $110 for certain. Let V be a lottery with a 75% chance of $110, otherwise $80. Comparing X ($100 for certain) with V, Kai:',['definitely prefers X','definitely prefers V','is indifferent','cannot be determined','we need u($90) to decide']]
+ ],
+ zs:[
+  ['Two players play a zero-sum game; payoffs shown are for the row player:{T}Which of the row player’s strategies are weakly dominated in the initial round?',['a₁ only','a₂ only','a₁ and a₂','a₃ only','none of them']],
+  ['Same game. Which of the column player’s strategies are weakly dominated in the initial round?',['b₁ only','b₃ only','b₁ and b₃','b₂ and b₄','none of them']],
+  ['Same game. How many pure-strategy equilibria (saddle points) are there?',['0','1','2','3','more than three']],
+  ['Same game. What is the value of the game?',['−1','0','1','2','no pure-strategy value']],
+  ['The questions below refer to the zero-sum game matrix below (payoffs to the row player), where x is a parameter:{T}For x = 0, which of the following is a saddle point?',['(a₁, b₁)','(a₁, b₂)','(a₂, b₁)','(a₂, b₂)','there is no saddle point']],
+  ['Same game. For which values of x does the game have a solution in pure strategies?',['x = 0 only','x &gt; 1 only','x &lt; −1 only','−1 ≤ x ≤ 1 only','all values of x']],
+  ['Same game. For which values of x is there more than one saddle point?',['x = 0','x = 1 or x = −1','x &gt; 1','x &lt; −1','for no value of x']]
+ ],
+ ce:[
+  ['An agent faces the lottery L = [2/3 : $40 ; 1/3 : −$20]. If the agent’s utility function is u(x) = ln(x + 60), the certainty equivalent of the lottery is closest to:',null],
+  ['For the same lottery and u(x) = ln(x + 60), the risk premium of the lottery is closest to:',null],
+  ['For the same lottery, if u(x) = exp(x / 50), the certainty equivalent is closest to:',null],
+  ['For the same lottery, if u(x) = exp(1 + x / 50), the certainty equivalent is closest to:',['$13.68','$20.00','$26.74','$76.74','cannot be computed']],
+  ['For the same lottery and u(x) = exp(x / 50), the risk premium is closest to:',null],
+  ['An investment earns $3 with probability 2/3 and $15 with probability 1/3. If u(x) = log₂(x + 1), the certainty equivalent is closest to:',null],
+  ['For the same investment, if u(x) = 3x + 2, the risk premium of the lottery is:',['less than zero','equal to zero','greater than zero','undefined','inconclusive based on the available information']]
+ ],
+ bayes:[
+  ['A drone has crashed in either valley A or valley B; your prior is P(A) = 0.6. You can search only one valley: searching the right one finds it for certain (utility 1), otherwise utility 0. Without further information, what should you do, and what is the expected utility?',['search A; 0.6','search B; 0.4','toss a coin; 0.5','search A; 1','search B; 0.6']],
+  ['Same problem. What is the expected value of perfect information (EVPI)?',null],
+  ['An imperfect sensor reads “A” with probability 0.8 when the drone is in A, and with probability 0.3 when it is in B. After a reading of “A”, what is your updated belief that the drone is in A?',null],
+  ['Same sensor. If you choose the valley according to the reading (the better valley after each reading), what is your expected utility?',null],
+  ['Same setting. Using the sensor causes a delay that reduces the chance of finding the drone in the correct valley by a proportion d. Roughly what is the largest d for which using the sensor is still worthwhile?',['about 10%','about 16%','about 21%','about 25%','about 40%']],
+  ['You receive information A that increases the likelihood of B; that is, P(B|A) &gt; P(B). Which of the following must also be true?',null]
+ ],
+ risk:[
+  ['A multiple-choice question has 5 alternatives and is worth 2 marks. A wrong answer loses 0.5 marks; an unanswered question scores 0. What is the expected mark from guessing at random?',null],
+  ['Same question, but you can eliminate one wrong alternative and guess randomly among the remaining 4. What is the expected mark?',null],
+  ['Brand A ice cream costs $3 in the morning and is always available. In the afternoon A is discounted to $2 but is sold out with probability 1 − p, in which case you buy brand B for $4. For what p are buying in the morning and in the afternoon equally good (considering price only)?',PF],
+  ['Which statement about the Bayes value and the Maximin value holds for every probability distribution?',['Bayes value ≥ Maximin value','Bayes value ≤ Maximin value','they are always equal','it depends on the distribution','the Bayes action is always the Maximin action']]
+ ]
+};
+function lesLink(id){var l=LES[id];if(!l)return '';var ext=BASE.indexOf('http')===0?' target="_blank" rel="noopener"':'';
+ return '<a class="concept" href="'+BASE+'#/lesson/'+id+'"'+ext+'><span class="cn">'+l[0]+'</span><span class="l-zh">'+l[1]+'</span><span class="l-en">'+l[2]+'</span><span aria-hidden="true">→</span></a>'}
+function bi(en,zh){if(en==null||en===zh)return zh;return '<span class="l-en">'+en+'</span><span class="l-zh">'+zh+'</span>'}
+
 // ---------- 状态 ----------
 var KEY='gsoe9210-prep-v1', st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
@@ -564,13 +703,15 @@ MODS.forEach(function(m){
   a.innerHTML='<span>'+m.name+'</span><span class="st">'+stars(m.stars)+'</span><span class="ct" id="ct-'+m.id+'"></span><span class="pg"><i id="pg-'+m.id+'"></i></span>';
   nav.appendChild(a);
   var s=document.createElement('section');s.className='mod';s.id=m.id;
-  var h='<div class="mhead"><h2>'+m.name+'</h2><div class="meta"><span class="tag imp">重要程度 '+stars(m.stars)+'</span><span class="tag">三年真题 '+(m.n?m.n+' 题 · '+m.share:m.share)+'</span><span class="tag">复习站 '+m.weeks+'</span></div><p class="why"><b>怎么考：</b>'+m.how+'</p></div>';
+  var h='<div class="mhead"><div class="eyebrow">'+MEN[m.id]+'</div><h2>'+m.name+'</h2><div class="meta"><span class="tag imp">重要程度 '+stars(m.stars)+'</span><span class="tag">三年真题 '+(m.n?m.n+' 题 · '+m.share:m.share)+'</span><span class="tag">复习站 '+m.weeks+'</span></div><p class="why"><b>怎么考：</b>'+m.how+'</p><div class="lessons"><span class="note">先读概念页 · Concept pages</span>'+MLK[m.id].map(lesLink).join('')+'</div></div>';
   h+='<div class="know">'+m.know+'</div>';
   h+='<div class="drill"><div class="drill-h"><h3>真题同型练习</h3><span class="note" id="sc-'+m.id+'"></span></div>';
   m.qs.forEach(function(q,i){
-    var qid=m.id+'-'+i;
-    h+='<div class="q" id="q-'+qid+'"><div class="qh"><b>'+(i+1)+'</b><span>'+m.name.split('：')[0].split('（')[0]+'</span></div><div class="stem">'+q.stem+'</div><div class="opts">';
-    q.opts.forEach(function(o,j){h+='<button class="opt" data-q="'+qid+'" data-j="'+j+'" id="o-'+qid+'-'+j+'"><span class="k">'+L[j]+'</span><span>'+o+'</span></button>'});
+    var qid=m.id+'-'+i, en=EN[m.id][i], tw=(q.stem.match(/<div class="tw">[\s\S]*?<\/table><\/div>/)||[''])[0];
+    var enStem=en[0].replace('{T}',tw), zhSub=q.stem.replace(tw,' ');
+    h+='<div class="q" id="q-'+qid+'"><div class="qh"><b>Q'+(i+1)+'</b><span class="l-en">'+MEN[m.id].split(':')[0].split(' (')[0]+'</span><span class="l-zh">'+m.name.split('：')[0].split('（')[0]+'</span>'+lesLink(QLK[m.id][i])+'</div>'+
+      '<div class="stem"><div class="l-en en-stem">'+enStem+'</div><div class="l-zh zh-full">'+q.stem+'</div><div class="zh-sub">'+zhSub+'</div></div><div class="opts">';
+    q.opts.forEach(function(o,j){h+='<button class="opt" data-q="'+qid+'" data-j="'+j+'" id="o-'+qid+'-'+j+'"><span class="k">'+L[j]+'</span><span class="ot">'+bi(en[1]&&en[1][j],o)+'</span></button>'});
     h+='</div><div class="exp" id="e-'+qid+'" hidden></div></div>';
   });
   h+='</div>';
@@ -619,6 +760,13 @@ rb.addEventListener('click',function(){
   Object.keys(st).forEach(clearQ);st={};save();tally();armed=false;rb.textContent='清空记录';rn.hidden=true;
 });
 
+// 语言
+var lang='both';try{lang=JSON.parse(localStorage.getItem('gsoe.lang')||'"both"')}catch(e){}
+function setLang(v){lang=(v==='en'||v==='zh')?v:'both';document.documentElement.setAttribute('data-lang',lang);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang].chip'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===lang)});
+  try{localStorage.setItem('gsoe.lang',JSON.stringify(lang))}catch(e){}}
+setLang(lang);
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang].chip'),function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'))})});
 // 当前模块高亮
 var secs=MODS.map(function(m){return document.getElementById(m.id)});
 function hl(){var y=window.scrollY+120,cur=null;secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});
