@@ -1,8 +1,8 @@
-/* 复习站的离线缓存（由 tools/build-offline.js 生成，请不要手改；版本 14f8045a48cb）。
+/* 复习站的离线缓存（由 tools/build-offline.js 生成，请不要手改；版本 14f8045a48cb-exam1）。
    整个网站只有 index.html 一个页面文件。装好之后，页面和图标都从本机的缓存里取，不依赖网络。
    内容更新时版本号会变：新版本在后台下载、核对无误之后，下次打开就换成新的；旧版本的缓存随后删掉。 */
 'use strict';
-const VERSION = '14f8045a48cb';
+const VERSION = '14f8045a48cb-exam1';
 const FILES = ["index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
 const SCOPE = new URL(self.registration.scope);
 /* 缓存的名字里带着"装在哪个文件夹"：同一个网址下放了两份（比如新旧两个版本各占一个文件夹），各管各的，互不删除。

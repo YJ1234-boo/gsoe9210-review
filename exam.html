@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>期末冲刺 · GSOE9210 复习站</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky left rail = exam map (modules sorted by weight, with progress); right = module sheets, each "know → template → traps → drill". */
+:root{
+  --bg:#f2f4f3; --surface:#ffffff; --surface-2:#f7f9f8; --ink:#16201c; --ink-2:#4a5752; --ink-3:#7c8a85;
+  --line:#dce3e0; --accent:#0f6b5c; --accent-ink:#ffffff; --accent-soft:#dcefea;
+  --star:#b7791f; --star-soft:#f6ead3; --ok:#1f7a4a; --ok-soft:#e1f2e8; --bad:#b4372f; --bad-soft:#f8e3e1;
+  --font-head:"Space Grotesk","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",Roboto,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101513; --surface:#18201d; --surface-2:#1d2622; --ink:#e5ece9; --ink-2:#a8b5b0; --ink-3:#7d8b86;
+  --line:#2a3531; --accent:#52c4a9; --accent-ink:#0c1a16; --accent-soft:#163a31;
+  --star:#e4ac4e; --star-soft:#3a2e17; --ok:#62cc8f; --ok-soft:#173826; --bad:#f07d73; --bad-soft:#40201d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101513; --surface:#18201d; --surface-2:#1d2622; --ink:#e5ece9; --ink-2:#a8b5b0; --ink-3:#7d8b86;
+  --line:#2a3531; --accent:#52c4a9; --accent-ink:#0c1a16; --accent-soft:#163a31;
+  --star:#e4ac4e; --star-soft:#3a2e17; --ok:#62cc8f; --ok-soft:#173826; --bad:#f07d73; --bad-soft:#40201d; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+img{max-width:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15.5px;line-height:1.7;margin:0}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;max-width:1180px;margin:0 auto;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-head);text-wrap:balance;line-height:1.3;margin:0}
+h1{font-size:30px;letter-spacing:-.01em}
+h2{font-size:23px}
+h3{font-size:16.5px;margin-top:6px}
+p{margin:0}
+a{color:var(--accent)}
+.mono,table,code{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+code{font-size:.92em;background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+i.v{font-family:"Times New Roman",Georgia,serif;font-size:1.06em}
+
+/* rail */
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 20px);align-self:start;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;flex-direction:column;gap:2px}
+.brand small{color:var(--ink-3);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.35}
+.nav a:hover{background:var(--surface)}
+.nav a.on{background:var(--accent-soft)}
+.nav .st{color:var(--star);font-size:11.5px;letter-spacing:1px}
+.nav .pg{grid-column:1/-1;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.nav .pg i{display:block;height:100%;background:var(--accent);width:0}
+.nav .ct{color:var(--ink-3);font-size:12px;font-family:var(--font-mono)}
+.total{font-size:13px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+main{display:flex;flex-direction:column;gap:40px;min-width:0}
+.hero{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.hero p{color:var(--ink-2)}
+.lede b{color:var(--ink)}
+
+/* weight map */
+.map{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:150px 1fr 52px;gap:10px;align-items:center;font-size:13.5px}
+.bar .tr{height:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--accent)}
+.bar .n{font-family:var(--font-mono);text-align:right;color:var(--ink-2)}
+.note{font-size:13px;color:var(--ink-3)}
+
+/* module */
+section.mod{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+.mhead{display:flex;flex-direction:column;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.mhead .meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.tag{border-radius:4px;padding:1px 8px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
+.tag.imp{background:var(--star-soft);border-color:transparent;color:var(--star);font-weight:600;letter-spacing:.5px}
+.why{color:var(--ink-2);max-width:760px}
+.know{display:flex;flex-direction:column;gap:12px;max-width:780px}
+.know ul,.know ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
+.box{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.box.tpl{border-left:4px solid var(--accent)}
+.box.trap{border-left:4px solid var(--bad)}
+.box h3{margin:0;font-size:14.5px;letter-spacing:.02em}
+.box.trap h3{color:var(--bad)}
+.box.tpl h3{color:var(--accent)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:13.5px;margin:2px 0}
+th,td{border:1px solid var(--line);padding:4px 10px;text-align:center;white-space:nowrap}
+th{background:var(--surface-2);font-weight:600}
+td.l,th.l{text-align:left}
+
+/* drill */
+.drill{display:flex;flex-direction:column;gap:14px}
+.drill-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.drill-h h3{font-size:17px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.q.right{border-color:var(--ok)}
+.q.wrong{border-color:var(--bad)}
+.q .qh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3)}
+.q .qh b{font-family:var(--font-mono);color:var(--ink);font-size:13px}
+.q .stem{display:flex;flex-direction:column;gap:8px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:10px;text-align:left;align-items:flex-start;width:100%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{font-family:var(--font-mono);color:var(--ink-3);min-width:1.2em}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok)}
+.opt.no{background:var(--bad-soft);border-color:var(--bad)}
+.exp{border-top:1px dashed var(--line);padding-top:10px;color:var(--ink-2);display:flex;flex-direction:column;gap:6px}
+.exp b.res-ok{color:var(--ok)} .exp b.res-no{color:var(--bad)}
+.hide-done .q.right{display:none}
+
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.sheet .box{font-size:14px}
+.plan ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+
+@media (max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:20px}
+  .rail{position:static}
+  .nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .nav a{min-width:150px;background:var(--surface);border:1px solid var(--line)}
+  .bar{grid-template-columns:110px 1fr 44px}
+}
+@media (prefers-reduced-motion:no-preference){.opt,.chip{transition:border-color .15s,background .15s}}
+.back{font-size:13px;text-decoration:none}
+.back:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="rail">
+    <a class="back" href="./">← 回到复习站</a>
+    <div class="brand"><small>GSOE9210 · Final</small><h1>考前通关</h1></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="total">
+      <div id="totalTxt">已做 0 / 0 题</div>
+      <div class="btns">
+        <button class="chip" id="hideDone" aria-pressed="false">只看没做对的</button>
+        <button class="chip" id="resetBtn">清空记录</button>
+      </div>
+      <div class="note" id="resetNote" hidden>再点一次「确认清空」。</div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header class="hero" id="top">
+      <h2>学完就上考场</h2>
+      <p class="lede">知识点以 <a href="./">本站</a> 第 1–10 周的内容为底本，压缩成考试要用的部分。每个模块按 <b>2022 / 2023 / 2024 三套期末真题（共 122 道选择题）</b> 的出题频率标了重要程度，后面接一组和真题同结构、换了数字的练习题。点选项即判分，附完整解析。</p>
+      <p class="note">期末全是单选题，约 40 题。很多题组三年几乎原样重复，五星模块请练到闭眼都能做对。</p>
+    </header>
+
+    <section class="map" aria-labelledby="mapH">
+      <h3 id="mapH">三年真题考点分布（按题数）</h3>
+      <div class="bars" id="bars"></div>
+      <p class="note">博弈论（零和 + 非零和）合计约 25%；决策规则 + 混合约 42%；效用约 25%；贝叶斯与信息约 8%。第 10 周心理学和第 1 周 NPV 三年都没有考过。</p>
+    </section>
+
+    <section class="box plan" aria-labelledby="planH">
+      <h3 id="planH">建议顺序（约 6–8 小时）</h3>
+      <ol>
+        <li><b>先刷五星：</b>决策规则与决策树 → 混合策略 → 非零和博弈。这三块占卷面一半以上，题型最固定。</li>
+        <li><b>再做四星：</b>归一化效用、零和博弈。重点是步骤别出错。</li>
+        <li><b>三星收尾：</b>确定性等价 / 风险溢价的函数计算、贝叶斯与信息价值。记住公式，带计算器算一遍。</li>
+        <li><b>考前 30 分钟：</b>只看页面最后的「速查卡」，再把做错的题过一遍（左边点「只看没做对的」）。</li>
+      </ol>
+    </section>
+
+    <div id="mods"></div>
+
+    <section class="mod" id="sheet">
+      <div class="mhead"><h2>考前速查卡</h2><p class="why">考场上要反应出来的全部公式和判断口诀。</p></div>
+      <div class="sheet">
+        <div class="box"><h3>五条规则（收益越大越好）</h3>
+          <ul>
+            <li>Maximin：每行取最小，再取最大</li>
+            <li>MaxiMax：每行取最大，再取最大</li>
+            <li>Hurwicz：α·最好 + (1−α)·最坏，取最大</li>
+            <li>Laplace：每行平均，取最大</li>
+            <li>Regret：每列最大值 − 本格 → 每行取最大遗憾 → 取最小</li>
+          </ul><p class="note">表里是成本时，“最好”=最小值，反着来。</p></div>
+        <div class="box"><h3>两行动混合（A=(a₁,a₂), B=(b₁,b₂)）</h3>
+          <ul>
+            <li>有一个占优 → 直接选它</li>
+            <li>以下设 s₁ 上 B 好（b₁&gt;a₁）、s₂ 上 A 好（a₂&gt;b₂）</li>
+            <li>Maximin 混合：令两状态收益相等，A:B = (b₁−b₂):(a₂−a₁)（需两条线一升一降）</li>
+            <li>Regret 混合：令两状态遗憾相等，A:B = (a₂−b₂):(b₁−a₁)，没有占优时一定是真混合</li>
+            <li>条件不够定死 → 选 inconclusive</li>
+          </ul></div>
+        <div class="box"><h3>效用</h3>
+          <ul>
+            <li>归一化：u(最差)=0，u(最好)=1</li>
+            <li>$x ~ [p:最好; 1−p:最差] ⇒ u(x)=p</li>
+            <li>EU = Σ pᵢ·u(xᵢ)；CE = u⁻¹(EU)</li>
+            <li>RP = EMV − CE；凹(厌恶) RP&gt;0，凸(爱好) RP&lt;0，线性 RP=0</li>
+            <li>u 做正线性变换（a·u+b, a&gt;0）CE 不变</li>
+          </ul></div>
+        <div class="box"><h3>零和博弈（数字是行玩家收益）</h3>
+          <ul>
+            <li>行弱劣：另一行处处 ≥ 且至少一处 &gt;</li>
+            <li>列弱劣：另一列处处 ≤ 且至少一处 &lt;（列玩家想要小）</li>
+            <li>鞍点：本行最小 且 本列最大</li>
+            <li>所有鞍点数值相同 = 博弈的值</li>
+          </ul></div>
+        <div class="box"><h3>非零和博弈</h3>
+          <ul>
+            <li>纯纳什均衡：行玩家在该列取到最大，且列玩家在该行取到最大（两个都划线）</li>
+            <li>Pareto 最优：没有别的格子让两人都不变差、至少一人变好</li>
+            <li>囚徒困境：唯一均衡，但不是 Pareto 最优</li>
+          </ul></div>
+        <div class="box"><h3>贝叶斯与信息</h3>
+          <ul>
+            <li>P(H|E) = P(E|H)P(H) / P(E)</li>
+            <li>P(E) = P(E|H)P(H) + P(E|¬H)P(¬H)</li>
+            <li>EVPI = 有完全信息的期望 − 无信息的最优期望</li>
+            <li>P(B|A)&gt;P(B) ⇔ P(A|B)&gt;P(A)</li>
+          </ul></div>
+      </div>
+      <p class="note">第 10 周（判断、启发式与偏差）和第 1 周 NPV 折现：三年期末都没出现，看一眼复习站的小结即可。</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+'use strict';
+var v=function(s){return '<i class="v">'+s+'</i>'};
+// ---------- 数据 ----------
+var MODS=[
+{
+ id:'rules', name:'决策规则与决策树', stars:5, n:32, share:'≈26%', weeks:'第 2 周',
+ how:'每年一大组：给决策表或多阶段决策树，问某个行动/策略与哪条规则“一致”、Hurwicz 的 α 范围、各规则下策略的价值、律师费/成本的临界值。2022、2023 的 Joe 起诉 Acme 和 2024 的公司谈判是同一类树。',
+ know:`
+ <p>不知道概率时（完全不确定），用下面五条规则在行动之间排序。一个行动“与规则一致”指它在该规则选出的行动之中（并列也算）。</p>
+ <div class="tw"><table><tr><th class="l">规则</th><th class="l">做法</th><th class="l">性格</th></tr>
+ <tr><td class="l">Maximin</td><td class="l">每行取最小值，选最小值最大的行</td><td class="l">悲观</td></tr>
+ <tr><td class="l">MaxiMax</td><td class="l">每行取最大值，选最大值最大的行</td><td class="l">乐观</td></tr>
+ <tr><td class="l">Hurwicz(α)</td><td class="l">α·行最大 + (1−α)·行最小，选最大</td><td class="l">α=1 即 MaxiMax，α=0 即 Maximin</td></tr>
+ <tr><td class="l">Laplace</td><td class="l">各状态等可能，取行平均，选最大</td><td class="l">不充分理由原则</td></tr>
+ <tr><td class="l">Savage miniMax Regret</td><td class="l">遗憾 = 该列最大值 − 本格；每行取最大遗憾，选最小</td><td class="l">怕后悔</td></tr></table></div>
+ <div class="box tpl"><h3>决策树题的固定步骤</h3><ol>
+ <li>列出所有<b>策略</b>（policy）：每个决策点都要写明选什么，例如“先谈判；若对方不加价，就起诉”。</li>
+ <li>列出所有<b>状态组合</b>（对方加价 / 不加价且胜诉 / 不加价且败诉 …），作为表的列。</li>
+ <li>填出 策略 × 状态 的结果表（树“压成表”），然后套五条规则。</li>
+ <li>有费用 f：从涉及费用的策略的每一格减去 f，重算规则，找出偏好翻转的 f。</li></ol></div>
+ <div class="box tpl"><h3>Hurwicz 的 α 区间</h3><p>每个行动的 Hurwicz 值是 α 的一次函数：H(α) = 最小 + α·(最大 − 最小)。两两令其相等求交点；“严格偏好某行动”就是它的直线在最上面的那段 α。</p></div>
+ <div class="box trap"><h3>常见失分</h3><ul>
+ <li>遗憾按<b>列</b>算（同一状态下和最好的比），不是按行。</li>
+ <li>表里是成本/时间（越小越好）时，Maximin 变成“比较最坏(最大)成本，选最小”。</li>
+ <li>选项里有“inconclusive / 都可以”时，要看是否并列或依赖未给定的参数。</li>
+ <li>Laplace 和 Bayes 只看平均，不看最坏情况。</li></ul></div>`,
+ qs:[
+ {stem:`下表收益越大越好（三个状态，不知道概率）：<div class="tw"><table><tr><th></th><th>s₁</th><th>s₂</th><th>s₃</th></tr><tr><th>A</th><td>8</td><td>2</td><td>5</td></tr><tr><th>B</th><td>4</td><td>6</td><td>3</td></tr><tr><th>C</th><td>10</td><td>0</td><td>4</td></tr></table></div>用 Maximin 应选：`,
+  opts:['A，值 2','B，值 3','C，值 10','A 和 B 都可以','inconclusive'],a:1,
+  exp:'行最小值：A=2，B=3，C=0。最大的是 B 的 3。'},
+ {stem:'同上表。选择 A 与下面哪条规则一致？',
+  opts:['Maximin','MaxiMax','Hurwicz，α = 1/4','Savage miniMax Regret','以上都不是'],a:3,
+  exp:'列最大值 10, 6, 5。遗憾：A=(2,4,0)→最大 4；B=(6,0,2)→6；C=(0,6,1)→6。Regret 选 A。另外 Laplace 也选 A（平均 5 &gt; 14/3 &gt; 13/3），但不在选项里。Hurwicz α=1/4：A=3.5，B=3.75，C=2.5，选 B。'},
+ {stem:'同上表。某人在 Hurwicz 规则下<b>严格</b>偏好 A，他的乐观系数 α 满足：',
+  opts:['α &lt; 1/3','1/3 &lt; α &lt; 1/2','α &gt; 1/2','α 可以取 [0,1] 任意值','不存在这样的 α'],a:1,
+  exp:'H_A = 2 + 6α，H_B = 3 + 3α，H_C = 10α。A &gt; B ⇔ α &gt; 1/3；A &gt; C ⇔ α &lt; 1/2。'},
+ {stem:'同上表，但行动 B 不再可选，且不知道 α。Hurwicz 规则会选：',
+  opts:['只选 A','只选 C','A 和 C 都选','A 和 C 都不选','inconclusive'],a:4,
+  exp:'H_A = 2 + 6α 与 H_C = 10α 在 α = 1/2 相交：α &lt; 1/2 选 A，α &gt; 1/2 选 C。α 未给出，所以无法确定。2024 年第 3 题就是这个套路。'},
+ {stem:`<b>情境（决策树）</b>：保险公司给 Mia 赔偿 $20K。她可以①直接接受；或②请律师谈判：对方可能加价到 $40K（她就接受），也可能维持 $20K。若对方不加价，她可以接受 $20K，或者起诉：胜诉得 $60K，败诉得 $0。暂不计律师费。<br>策略 “谈判；若不加价就接受 $20K” 与哪些规则一致？`,
+  opts:['只有 MaxiMax','只有 Maximin','只有 miniMax Regret','Maximin 和 miniMax Regret','都不一致'],a:1,
+  exp:`三个策略，状态列为（加价）（不加价·胜诉）（不加价·败诉）：<div class="tw"><table><tr><th></th><th>加价</th><th>不加·胜</th><th>不加·败</th></tr><tr><th>P1 直接接受</th><td>20</td><td>20</td><td>20</td></tr><tr><th>P2 谈判·不加就接受</th><td>40</td><td>20</td><td>20</td></tr><tr><th>P3 谈判·不加就起诉</th><td>40</td><td>60</td><td>0</td></tr></table></div>Maximin：P1、P2 都是 20（并列，P2 在被选之列）。MaxiMax 选 P3（60）。Regret：列最大 40/60/20，P1=40，P2=40，P3=20，选 P3。所以只有 Maximin。`},
+ {stem:'同上。策略 “谈判；若不加价就起诉” 与哪些规则一致？',
+  opts:['只有 MaxiMax','只有 Maximin','只有 miniMax Regret','MaxiMax 和 miniMax Regret','都不一致'],a:3,
+  exp:'P3 的最大值 60 最高（MaxiMax），最大遗憾 20 最小（Regret）。'},
+ {stem:'同上。Mia 用 Hurwicz 规则，α = 2/5。她所选策略的价值是：',
+  opts:['$20K','$24K','$28K','$30K','$40K'],a:2,
+  exp:'P1 = 20；P2 = 0.4×40 + 0.6×20 = 28；P3 = 0.4×60 + 0.6×0 = 24。选 P2，价值 $28K。'},
+ {stem:'同上。Mia 用 miniMax Regret，她所选策略的（最大）遗憾是：',
+  opts:['$0','$10K','$20K','$40K','$60K'],a:2,
+  exp:'P3 的遗憾行是 (0, 0, 20)，最大遗憾 $20K，是三者中最小。'},
+ {stem:'同上。律师收固定费用 $f（只要谈判就要付）。Mia 用 miniMax Regret。f 最多为多少时，她仍然不会选择直接接受 $20K？',
+  opts:['$5K','$10K','$15K','$20K','$40K'],a:1,
+  exp:'谈判类策略每格减 f。f &lt; 20 时列最大变为 40−f、60−f、20。遗憾：P1 = 40−f，P2 = 40，P3 = 20+f。P1 不优于 P3 ⇔ 40−f ≥ 20+f ⇔ f ≤ 10。f = 10 时两者并列，再高就直接接受。'},
+ {stem:`下表是两家供应商的<b>采购成本</b>（越小越好）：<div class="tw"><table><tr><th></th><th>s₁</th><th>s₂</th></tr><tr><th>A</th><td>10</td><td>14</td></tr><tr><th>B</th><td>12</td><td>11</td></tr></table></div>按 Maximin（最坏情况最好）应选：`,
+  opts:['A，值 10','A，值 14','B，值 12','B，值 11','A 或 B 都是 12'],a:2,
+  exp:'成本的最坏情况是最大值：A 最坏 14，B 最坏 12。选 B，保证成本不超过 12。quiz 里出过，常见错误是照搬“取行最小”。'},
+ {stem:'到站步行都要 5 分钟。A 线每 10 分钟一班，车程 30 分钟；B 线每 20 分钟一班，车程 22 分钟。只看<b>最坏情况</b>的门到门时间，应选：',
+  opts:['A，45 分钟','B，47 分钟','A，40 分钟','B，37 分钟','两者一样'],a:0,
+  exp:'最坏等待 = 发车间隔。A：5+10+30 = 45；B：5+20+22 = 47。选 A。'},
+ {stem:'同上。按“不充分理由原则”（等待时间在发车间隔内均匀分布，取平均）比较，应选：',
+  opts:['A，40 分钟','B，37 分钟','A，45 分钟','B，42 分钟','两者一样'],a:1,
+  exp:'平均等待 = 间隔的一半。A：5+5+30 = 40；B：5+10+22 = 37。选 B。同一问题，Maximin 和 Laplace 给出不同答案，这是 2024 年公交题的考点。'}
+ ]
+},
+{
+ id:'mix', name:'混合策略（两行动 A、B）', stars:5, n:19, share:'≈16%', weeks:'第 3 周',
+ how:'三年都有 6–7 题，题干几乎一字不差：只给 a₁、a₂、b₁、b₂ 的大小关系，问 Maximin / Regret 选 A、B、两者、真混合还是 inconclusive，再问最优混合比例的式子。',
+ know:`
+ <p>表格固定为两个状态：A 在 s₁、s₂ 得 ${v('a')}₁、${v('a')}₂，B 得 ${v('b')}₁、${v('b')}₂。以比例 μ 选 A、1−μ 选 B，混合在两个状态的收益是：</p>
+ <p class="mono">s₁: μ·a₁ + (1−μ)·b₁　　s₂: μ·a₂ + (1−μ)·b₂</p>
+ <p>两条都是 μ 的直线。Maximin 混合就是在 [0,1] 上让“两条线中较低的那条”最高。</p>
+ <div class="box tpl"><h3>Maximin 判定流程（考场直接用）</h3><ol>
+ <li><b>有占优</b>（a₁≥b₁ 且 a₂≥b₂，至少一个严格）→ 选占优者。</li>
+ <li>看每个纯行动的最坏状态。若 B 的最坏状态是 s₁（b₁&lt;b₂），且在 s₁ 上 A 比 B 差（a₁&lt;b₁），那么任何混合在 s₁ 都不超过 b₁，<b>只选 B</b>。A 同理。</li>
+ <li>两条线一升一降并在 (0,1) 内相交 → <b>真混合</b>，令两状态收益相等：<span class="mono">μa₁+(1−μ)b₁ = μa₂+(1−μ)b₂</span>。</li>
+ <li>给的条件不足以确定落在哪种情形 → <b>inconclusive</b>。</li></ol></div>
+ <div class="box tpl"><h3>miniMax Regret 混合</h3>
+ <p>只要没有占优，Regret 下的最优<b>一定是真混合</b>。设 s₁ 上 B 更好、s₂ 上 A 更好：A 的遗憾 = (b₁−a₁, 0)，B 的遗憾 = (0, a₂−b₂)。混合后遗憾 = (μ(b₁−a₁), (1−μ)(a₂−b₂))，令其相等：</p>
+ <p class="mono">A : B = (a₂ − b₂) : (b₁ − a₁)</p>
+ <p>Maximin 的比例（同样情形且两线交叉）：<span class="mono">A : B = (b₁ − b₂) : (a₂ − a₁)</span>。两个比例一般<b>不相同</b>。</p></div>
+ <div class="box trap"><h3>常见失分</h3><ul>
+ <li>“两个都选”只在完全并列时成立；只要 μ 唯一落在 (0,1)，就是“proper mixture”。</li>
+ <li>比例是 A:B 还是 B:A，选项里两种都会出现，代一组数检查最稳。</li>
+ <li>判断时画一张草图：横轴 μ 从 0(B) 到 1(A)，两条直线，看较低那条的最高点。</li></ul></div>`,
+ qs:[
+ {stem:'若 a₁ &gt; b₁ 且 a₂ &gt; b₂，允许混合，用 Maximin，选：',opts:['只选 A','只选 B','A 和 B','A、B 的真混合','inconclusive'],a:0,
+  exp:'A 在两个状态都严格更好（占优），任何混合都会在两个状态同时变差。'},
+ {stem:'若 a₁ &lt; a₂，b₁ &lt; b₂，且 a₁ &lt; b₁，允许混合，用 Maximin，选：',opts:['只选 A','只选 B','A 和 B','A、B 的真混合','inconclusive'],a:1,
+  exp:'B 的最坏是 s₁ 的 b₁。在 s₁ 上 A 比 B 差，所以任何含 A 的混合在 s₁ 都低于 b₁，最坏值也低于 b₁。纯 B 最好。这和 2023/2024 的第 7–8 题是同一结构。'},
+ {stem:'若只知道 a₁ &lt; a₂ 且 b₁ &lt; b₂（A、B 之间没有任何比较），用 Maximin，选：',opts:['只选 A','只选 B','A 和 B','A、B 的真混合','inconclusive'],a:4,
+  exp:'两者最坏都在 s₁，结论取决于 a₁ 和 b₁ 谁大，题目没给，所以无法确定。用随机数验证：A、B 都可能被选中。'},
+ {stem:'若 a₁ &lt; b₂ &lt; a₂ &lt; b₁，用 Maximin，选：',opts:['只选 A','只选 B','A 和 B','A、B 的真混合','inconclusive'],a:3,
+  exp:'s₁ 上 B 好（b₁&gt;a₁），s₂ 上 A 好（a₂&gt;b₂），没有占优。μ=0 时 min = b₂（s₂ 较低），μ=1 时 min = a₁（s₁ 较低），两线交叉；s₂ 线随 μ 上升、s₁ 线随 μ 下降，交点就是最高点，所以是真混合。'},
+ {stem:'同上（a₁ &lt; b₂ &lt; a₂ &lt; b₁）。Maximin 最优混合中 A 与 B 的比例是：',opts:['(b₁−b₂) : (a₂−a₁)','(a₂−a₁) : (b₁−b₂)','(a₂−b₂) : (b₁−a₁)','(b₁−a₁) : (a₂−b₂)','inconclusive'],a:0,
+  exp:'令 μa₁+(1−μ)b₁ = μa₂+(1−μ)b₂ ⇒ (1−μ)(b₁−b₂) = μ(a₂−a₁) ⇒ μ:(1−μ) = (b₁−b₂):(a₂−a₁)。代入 a=(1,6)、b=(8,3)：比例 5:5，μ=0.5 时两状态都是 4.5，正确。'},
+ {stem:'同上条件，改用 miniMax Regret。最优混合中 A 与 B 的比例是：',opts:['(b₁−b₂) : (a₂−a₁)','(a₂−a₁) : (b₁−b₂)','(a₂−b₂) : (b₁−a₁)','(b₁−a₁) : (a₂−b₂)','只选 B'],a:2,
+  exp:'A 的遗憾 (b₁−a₁, 0)，B 的遗憾 (0, a₂−b₂)。混合遗憾 (μ(b₁−a₁), (1−μ)(a₂−b₂)) 相等 ⇒ μ:(1−μ) = (a₂−b₂):(b₁−a₁)。代入 a=(1,6)、b=(8,3)：3:7，μ=0.3 时遗憾都是 2.1。'},
+ {stem:'A = (2, 8)，B = (7, 3)（两个状态的收益）。Maximin 最优混合中 A 的比例和保证值是：',opts:['μ = 0.4，值 5','μ = 0.5，值 5','μ = 0.5，值 5.5','μ = 0.6，值 4.5','只选 B，值 3'],a:0,
+  exp:'2μ + 7(1−μ) = 8μ + 3(1−μ) ⇒ 7 − 5μ = 3 + 5μ ⇒ μ = 0.4，两状态都是 5。'},
+ {stem:'同上 A = (2, 8)，B = (7, 3)。miniMax Regret 最优混合中 A 的比例和最大遗憾是：',opts:['μ = 0.4，遗憾 2','μ = 0.5，遗憾 2.5','μ = 0.5，遗憾 5','μ = 0.3，遗憾 1.5','只选 A，遗憾 5'],a:1,
+  exp:'列最大 7、8。A 遗憾 (5, 0)，B 遗憾 (0, 5)。混合遗憾 (5μ, 5(1−μ))，μ = 0.5 时都等于 2.5。注意和 Maximin 的 0.4 不同。'}
+ ]
+},
+{
+ id:'nash', name:'非零和博弈：纳什均衡与 Pareto', stars:5, n:15, share:'≈12%', weeks:'第 8–9 周',
+ how:'三年用的是同一组 A/B/C 三个 2×2 双矩阵，问：哪个有唯一纯均衡、哪个没有、哪个有多个、哪个的均衡全是 Pareto 最优。最后再问一个矩阵的性质（唯一均衡 / 非 Pareto 均衡 / 劣势策略）。',
+ know:`
+ <p>格子写成 (行玩家收益, 列玩家收益)。</p>
+ <div class="box tpl"><h3>找纯纳什均衡：划线法</h3><ol>
+ <li>对每一列，在行玩家收益最大的格子的第一个数下划线。</li>
+ <li>对每一行，在列玩家收益最大的格子的第二个数下划线。</li>
+ <li>两个数都被划线的格子就是纯策略均衡。</li></ol></div>
+ <div class="box tpl"><h3>Pareto 最优</h3><p>一个格子是 Pareto 最优：找不到另一个格子让两人都不变差且至少一人变好。判断“所有均衡都是 Pareto 最优”时，逐个均衡去跟其他三个格子比。</p></div>
+ <div class="box tpl"><h3>三种典型结构（背下来）</h3><ul>
+ <li><b>协调型</b>（如性别之战）：两个纯均衡，通常都 Pareto 最优。</li>
+ <li><b>猜硬币型</b>：每个格子都有一方想偏离 → 没有纯均衡（只有混合均衡）。</li>
+ <li><b>囚徒困境</b>：双方都有严格占优策略 → 唯一均衡，但它被“合作”格 Pareto 占优，不是 Pareto 最优。</li></ul></div>
+ <div class="box tpl"><h3>对手混合时的最优反应</h3><p>行玩家以 p : (1−p) 混合 P、Q。列玩家每个纯策略的期望收益 = p·(P 行收益) + (1−p)·(Q 行收益)，选大的。令两者相等可求列玩家无差别的 p。</p></div>
+ <div class="box trap"><h3>常见失分</h3><ul><li>划线时行玩家比的是<b>同一列</b>里的第一个数，列玩家比的是<b>同一行</b>里的第二个数，别搞反。</li><li>零和博弈里每个格子都 Pareto 最优（一方得就是另一方失）。</li></ul></div>`,
+ qs:[
+ {stem:`三个双矩阵（行玩家 a₁/a₂，列玩家 b₁/b₂）：<div class="tw"><table><tr><th></th><th colspan="2">(A)</th><th></th><th colspan="2">(B)</th><th></th><th colspan="2">(C)</th></tr><tr><th></th><th>b₁</th><th>b₂</th><th></th><th>b₁</th><th>b₂</th><th></th><th>b₁</th><th>b₂</th></tr><tr><th>a₁</th><td>3,1</td><td>0,0</td><th>a₁</th><td>1,0</td><td>0,1</td><th>a₁</th><td>3,3</td><td>0,4</td></tr><tr><th>a₂</th><td>0,0</td><td>1,3</td><th>a₂</th><td>0,1</td><td>1,0</td><th>a₂</th><td>4,0</td><td>1,1</td></tr></table></div>哪个有<b>唯一</b>纯策略均衡？`,
+  opts:['只有 A','只有 B','只有 C','A 和 C','都没有'],a:2,
+  exp:'A：(a₁,b₁) 和 (a₂,b₂) 两个均衡。B：每格都有人想偏离，没有纯均衡。C：a₂ 严格占优 a₁，b₂ 严格占优 b₁，唯一均衡 (a₂,b₂)=(1,1)。'},
+ {stem:'同上三个矩阵。哪个<b>没有</b>纯策略均衡？',opts:['只有 A','只有 B','只有 C','A 和 B','都有'],a:1,
+  exp:'B 是猜硬币结构：(a₁,b₁) 时列玩家想换到 b₂；(a₁,b₂) 时行玩家想换到 a₂；依此循环。'},
+ {stem:'同上三个矩阵。哪个有<b>多个</b>纯策略均衡？',opts:['只有 A','只有 B','只有 C','A 和 C','都没有'],a:0,
+  exp:'A 是协调型：(3,1) 和 (1,3) 都是均衡。'},
+ {stem:'同上三个矩阵。在<b>有纯均衡</b>的矩阵中，哪个的所有纯均衡都是 Pareto 最优？',opts:['只有 A','只有 C','A 和 C','都不是','只有 B'],a:0,
+  exp:'A 的 (3,1) 和 (1,3) 都无法被别的格子 Pareto 改进。C 的唯一均衡 (1,1) 被 (3,3) Pareto 占优，不是 Pareto 最优。'},
+ {stem:'同上三个矩阵。哪个含有严格劣势策略？',opts:['只有 A','只有 B','只有 C','A 和 C','都没有'],a:2,
+  exp:'C 中行玩家 a₂=(4,1) 严格优于 a₁=(3,0)，列玩家 b₂ 也严格优于 b₁。A、B 中没有。'},
+ {stem:`列玩家的收益如下（行玩家选 P 或 Q）：<div class="tw"><table><tr><th></th><th>b₁</th><th>b₂</th></tr><tr><th>P</th><td>4</td><td>2</td></tr><tr><th>Q</th><td>1</td><td>3</td></tr></table></div>行玩家按 P : Q = 1 : 3 混合。列玩家的最优反应是：`,
+  opts:['b₁','b₂','b₁ 和 b₂ 无差别','按 1:3 混合 b₁、b₂','无法确定'],a:1,
+  exp:'b₁：0.25×4 + 0.75×1 = 1.75；b₂：0.25×2 + 0.75×3 = 2.75。选 b₂。'},
+ {stem:'同上。行玩家选 P 的概率 p 为多少时，列玩家在 b₁、b₂ 之间无差别？',opts:['p = 1/4','p = 1/3','p = 1/2','p = 2/3','p = 3/4'],a:2,
+  exp:'4p + 1(1−p) = 2p + 3(1−p) ⇒ 3p + 1 = 3 − p ⇒ p = 1/2。'}
+ ]
+},
+{
+ id:'util', name:'归一化效用与偏好推断', stars:4, n:19, share:'≈16%', weeks:'第 5 周（+ 第 7 周）',
+ how:'固定一组 5–6 题：给一张带概率的决策表（$90–$120），给几次“确定金额 ~ 彩票”的无差别，求归一化效用 → 选哪个行动 → 用分段线性估计风险溢价区间 → 只给“偏好”(不是无差别)时能否判断。',
+ know:`
+ <div class="box tpl"><h3>标准彩票法（参考彩票）</h3><ol>
+ <li>把最差结果的效用定为 0、最好的定为 1（例如 u($80)=0，u($120)=1）。</li>
+ <li>若某人对 “确定的 $x” 和 “p 的机会得最好、否则最差” 无差别，则 <b>u($x) = p</b>。</li>
+ <li>若彩票的两端不是最好/最差，用已知效用代入：u(x) = p·u(高) + (1−p)·u(低)。</li></ol></div>
+ <div class="box tpl"><h3>接下来三步</h3><ul>
+ <li><b>选行动</b>：每个行动 EU = Σ P(状态)·u(结果)，选最大。</li>
+ <li><b>CE（分段线性）</b>：找到 EU 落在哪两个已知效用之间，线性插值出金额。</li>
+ <li><b>RP</b> = EMV − CE。效用曲线在直线之上（例如中点金额的效用 &gt; 0.5）就是风险厌恶，RP &gt; 0。</li></ul></div>
+ <div class="box tpl"><h3>只有“偏好”时</h3><p>“宁要确定的 $x 也不要 [p: 最好; 1−p: 最差]” 只能推出 <b>u(x) &gt; p</b>（不等式）。用上下界代入各行动的 EU，若能分出大小就有结论，分不出就选“无法确定”。</p></div>
+ <div class="box trap"><h3>常见失分</h3><ul><li>概率要用题目给的状态概率（如 “s₂ 是 s₁ 的两倍可能”要先换成 1/4, 1/2, 1/4）。</li><li>“四倍更可能得到 $120”表示 p = 4/5。</li></ul></div>`,
+ qs:[
+ {stem:`<b>情境</b>：状态概率 P(s₁)=1/4，P(s₂)=1/2，P(s₃)=1/4，结果是美元：<div class="tw"><table><tr><th></th><th>s₁</th><th>s₂</th><th>s₃</th></tr><tr><th>X</th><td>100</td><td>100</td><td>100</td></tr><tr><th>Y</th><td>90</td><td>110</td><td>100</td></tr><tr><th>Z</th><td>120</td><td>100</td><td>80</td></tr></table></div>Lin 对 “确定 $100” 与 “70% 得 $120，30% 得 $80” 无差别。归一化（u($80)=0，u($120)=1）后 u($100) 是：`,
+  opts:['0.3','0.5','0.6','0.7','1.0'],a:3,exp:'无差别 ⇒ u($100) = 0.7×1 + 0.3×0 = 0.7。'},
+ {stem:'Lin 还对 “确定 $90” 与 “40% 得 $120，60% 得 $80” 无差别，对 “确定 $110” 与 “90% 得 $120，10% 得 $80” 无差别。Lin 应选哪个行动？',
+  opts:['只选 X','只选 Y','只选 Z','X 或 Y 都可以','X 或 Z 都可以'],a:1,
+  exp:'u(90)=0.4，u(100)=0.7，u(110)=0.9。EU(X)=0.7；EU(Y)=0.25×0.4 + 0.5×0.9 + 0.25×0.7 = 0.725；EU(Z)=0.25×1 + 0.5×0.7 + 0 = 0.6。选 Y。'},
+ {stem:'Lin 的风险态度是：',opts:['风险厌恶','风险中性','风险爱好','无法判断'],a:0,
+  exp:'$100 正好是 $80 与 $120 的中点，风险中性者的 u($100) 应为 0.5。Lin 的 0.7 &gt; 0.5，效用曲线在直线上方（凹），是风险厌恶。'},
+ {stem:'用分段线性近似 Lin 的效用函数，Lin 对 Z 的风险溢价 rp 落在哪个区间？',
+  opts:['rp &lt; −$5','−$5 &lt; rp &lt; $0','rp = $0','$0 &lt; rp &lt; $5','rp &gt; $5'],a:3,
+  exp:'EU(Z)=0.6，落在 u(90)=0.4 与 u(100)=0.7 之间：CE = 90 + 10×(0.6−0.4)/(0.7−0.4) ≈ $96.7。EMV(Z) = 30 + 50 + 20 = $100。rp ≈ $3.3。'},
+ {stem:'另一人 Kai（同样 u($80)=0，u($120)=1）只知道：他<b>宁要</b>确定的 $100，也不要 “65% 得 $120，35% 得 $80”。现有 X：确定 $100；W：70% 得 $120，30% 得 $80。关于 Kai：',
+  opts:['一定偏好 X','一定偏好 W','X 与 W 无差别','无法确定','两个都不要'],a:3,
+  exp:'只能推出 u(100) &gt; 0.65。EU(W) = 0.7。u(100) 可能在 0.65–0.7 之间（偏好 W），也可能大于 0.7（偏好 X），无法确定。'},
+ {stem:'Kai 还<b>宁要</b> “85% 得 $120，15% 得 $80”，也不要确定的 $110。再给 V：75% 得 $110，25% 得 $80。关于 X（确定 $100）与 V：',
+  opts:['一定偏好 X','一定偏好 V','无差别','无法确定','需要知道 u($90)'],a:0,
+  exp:'u(110) &lt; 0.85，所以 EU(V) = 0.75·u(110) &lt; 0.6375；而 EU(X) = u(100) &gt; 0.65。X 一定更好。'}
+ ]
+},
+{
+ id:'zs', name:'零和博弈：占优与鞍点', stars:4, n:16, share:'≈13%', weeks:'第 8–9 周',
+ how:'一个 4×4 零和矩阵问三件事：行弱劣、列弱劣、纯均衡个数；再加一个含参数 x 的 2×2 矩阵问：x=0 的鞍点、哪些 x 有纯策略解、哪些 x 有多个鞍点。',
+ know:`
+ <p>矩阵数字都是<b>行玩家</b>的收益；列玩家要它越小越好。</p>
+ <div class="box tpl"><h3>弱劣势策略</h3><ul>
+ <li><b>行</b> aᵢ 被弱占优：存在另一行 aⱼ，每一列 aⱼ ≥ aᵢ，且至少一列严格 &gt;。</li>
+ <li><b>列</b> bᵢ 被弱占优：存在另一列 bⱼ，每一行 bⱼ ≤ bᵢ，且至少一行严格 &lt;（方向反过来）。</li>
+ <li>迭代剔除：删掉之后再在剩下的矩阵里找，题目会问“第一轮”还是“第几轮后剩几乘几”。</li></ul></div>
+ <div class="box tpl"><h3>鞍点 = 纯策略均衡</h3><ol>
+ <li>标出每一行的最小值（行玩家的保底）。</li>
+ <li>标出每一列的最大值（列玩家的保底）。</li>
+ <li>同时是“本行最小”和“本列最大”的格子就是鞍点。若 max(行最小) = min(列最大)，博弈有纯策略解，这个数就是博弈的值。</li>
+ <li>多个鞍点的数值一定相同。</li></ol></div>
+ <div class="box tpl"><h3>含参数 x 的题</h3><p>对每个格子写出它成为鞍点的条件（关于 x 的不等式），然后合并区间。端点处往往同时满足两个格子 → “多个鞍点”。</p></div>`,
+ qs:[
+ {stem:`零和博弈（行玩家收益）：<div class="tw"><table><tr><th></th><th>b₁</th><th>b₂</th><th>b₃</th><th>b₄</th></tr><tr><th>a₁</th><td>3</td><td>−1</td><td>2</td><td>0</td></tr><tr><th>a₂</th><td>4</td><td>1</td><td>2</td><td>1</td></tr><tr><th>a₃</th><td>−2</td><td>0</td><td>5</td><td>−3</td></tr><tr><th>a₄</th><td>4</td><td>1</td><td>3</td><td>1</td></tr></table></div>第一轮中，行玩家哪些策略被弱占优？`,
+  opts:['只有 a₁','只有 a₂','a₁ 和 a₂','只有 a₃','都没有'],a:2,
+  exp:'a₂ ≥ a₁ 每一列（4≥3，1≥−1，2≥2，1≥0）；a₄ ≥ a₂ 每一列且 b₃ 处 3&gt;2。a₃ 在 b₃ 列最大，不被占优。'},
+ {stem:'同上矩阵。第一轮中，列玩家哪些策略被弱占优？',opts:['只有 b₁','只有 b₃','b₁ 和 b₃','b₂ 和 b₄','都没有'],a:2,
+  exp:'列玩家要小。b₄ = (0,1,−3,1) 每一行都 ≤ b₃ = (2,2,5,3)，也 ≤ b₁ = (3,4,−2,4)。b₂ 与 b₄ 互不占优（a₁ 行 −1&lt;0，a₃ 行 0&gt;−3）。'},
+ {stem:'同上矩阵。有几个纯策略均衡（鞍点）？',opts:['0','1','2','3','多于 3 个'],a:4,
+  exp:'行最小：−1, 1, −3, 1；列最大：4, 1, 5, 1。(a₂,b₂)、(a₂,b₄)、(a₄,b₂)、(a₄,b₄) 都等于 1，共 4 个。'},
+ {stem:'同上矩阵。博弈的值是：',opts:['−1','0','1','2','没有纯策略值'],a:2,exp:'max(行最小) = 1 = min(列最大)，值为 1。'},
+ {stem:`零和博弈（行玩家收益），x 为参数：<div class="tw"><table><tr><th></th><th>b₁</th><th>b₂</th></tr><tr><th>a₁</th><td>x</td><td>1</td></tr><tr><th>a₂</th><td>−1</td><td>0</td></tr></table></div>x = 0 时，哪个是鞍点？`,
+  opts:['(a₁, b₁)','(a₁, b₂)','(a₂, b₁)','(a₂, b₂)','没有鞍点'],a:0,
+  exp:'x=0：行最小 a₁ 为 0（在 b₁），a₂ 为 −1；列最大 b₁ 为 0（在 a₁），b₂ 为 1。(a₁,b₁) 同时满足。'},
+ {stem:'同上。x 取哪些值时博弈有纯策略解？',opts:['只有 x = 0','只有 x &gt; 1','只有 x &lt; −1','只有 −1 ≤ x ≤ 1','所有 x'],a:4,
+  exp:'(a₁,b₁) 是鞍点 ⇔ −1 ≤ x ≤ 1；(a₁,b₂) ⇔ x ≥ 1；(a₂,b₁) ⇔ x ≤ −1。三段覆盖全部实数。'},
+ {stem:'同上。x 取哪些值时有不止一个鞍点？',opts:['x = 0','x = 1 或 x = −1','x &gt; 1','x &lt; −1','任何 x 都不会'],a:1,
+  exp:'x = 1：(a₁,b₁) 与 (a₁,b₂) 都是 1。x = −1：(a₁,b₁) 与 (a₂,b₁) 都是 −1。'}
+ ]
+},
+{
+ id:'ce', name:'确定性等价与风险溢价（给定效用函数）', stars:3, n:11, share:'≈9%', weeks:'第 5 周',
+ how:'每年 3–4 题：给一个两结果彩票和 u(x)=log(x+c)、exp(1+x/k)、log₂(x+1)、2ˣ 之类，问 CE 和 RP，或只问 RP 的正负。',
+ know:`
+ <div class="box tpl"><h3>三步算</h3><ol>
+ <li>EMV = Σ pᵢ·xᵢ</li>
+ <li>EU = Σ pᵢ·u(xᵢ)</li>
+ <li>CE = u⁻¹(EU)，RP = EMV − CE</li></ol>
+ <p>常用反函数：u = ln(x+c) ⇒ CE = e^EU − c；u = exp(x/k) ⇒ CE = k·ln(EU)；u = log₂(x+1) ⇒ CE = 2^EU − 1；u = √x ⇒ CE = EU²。</p></div>
+ <div class="box tpl"><h3>不用算就能判断的</h3><ul>
+ <li>u 凹（log、√）⇒ 风险厌恶 ⇒ RP &gt; 0。</li>
+ <li>u 凸（exp、2ˣ、x²）⇒ 风险爱好 ⇒ RP &lt; 0。</li>
+ <li>u 线性 ⇒ RP = 0。</li>
+ <li>a·u + b（a &gt; 0）和 u 给出同样的 CE：exp(1 + x/k) = e·exp(x/k)，CE 不变。</li></ul></div>
+ <div class="box trap"><h3>常见失分</h3><ul><li>选项里会混入 EU 的数值（如 0.25、0.33），那不是钱。</li><li>对数用自然对数还是常用对数不影响 CE，只要反函数配对。</li></ul></div>`,
+ qs:[
+ {stem:'彩票 L = [2/3 : $40 ; 1/3 : −$20]，u(x) = ln(x + 60)。CE 最接近：',opts:['$4.61','$13.68','$20.00','$26.74','$6.32'],a:1,
+  exp:'EU = (2/3)ln100 + (1/3)ln40。CE = e^EU − 60 = 100^(2/3)·40^(1/3) − 60 ≈ 73.68 − 60 = $13.68。'},
+ {stem:'同上 L 与 u(x) = ln(x + 60)，风险溢价最接近：',opts:['−$6.32','$0','$6.32','$13.68','$20.00'],a:2,exp:'EMV = 80/3 − 20/3 = $20。RP = 20 − 13.68 ≈ $6.32（凹函数，正）。'},
+ {stem:'同上 L，u(x) = exp(x / 50)。CE 最接近：',opts:['$13.68','$20.00','$26.74','$33.33','$40.00'],a:2,
+  exp:'EU = (2/3)e^0.8 + (1/3)e^−0.4 ≈ 1.7071。CE = 50·ln(1.7071) ≈ $26.74。'},
+ {stem:'同上 L，u(x) = exp(1 + x / 50)。CE 最接近：',opts:['$13.68','$20.00','$26.74','$76.74','无法计算'],a:2,
+  exp:'exp(1 + x/50) = e·exp(x/50)，是正线性变换，CE 不变，仍为 $26.74。'},
+ {stem:'同上 L，u(x) = exp(x / 50)。风险溢价最接近：',opts:['−$6.74','−$13.68','$0','$6.32','$6.74'],a:0,exp:'RP = 20 − 26.74 ≈ −$6.74。exp 是凸函数，风险爱好，RP 为负。'},
+ {stem:'一项投资 2/3 的机会得 $3，1/3 的机会得 $15。u(x) = log₂(x + 1)。CE 最接近：',opts:['$2.67','$5.35','$7.00','$1.65','$8.00'],a:1,
+  exp:'EU = (2/3)·log₂4 + (1/3)·log₂16 = 4/3 + 4/3 = 8/3。CE = 2^(8/3) − 1 ≈ 6.35 − 1 = $5.35（EMV = 7，RP ≈ 1.65）。'},
+ {stem:'同上投资，若 u(x) = 3x + 2，风险溢价：',opts:['小于 0','等于 0','大于 0','无定义','信息不足'],a:1,exp:'线性效用即风险中性，CE = EMV，RP = 0。'}
+ ]
+},
+{
+ id:'bayes', name:'贝叶斯更新与信息价值', stars:3, n:10, share:'≈8%', weeks:'第 4、7 周',
+ how:'2023 年整组 6 题（找 Frodo）：无信息时怎么选 → 完全信息的价值 → 有拖延代价时值不值 → 不完美信息的后验 → 综合决策。2024 有一题条件概率性质。',
+ know:`
+ <div class="box tpl"><h3>信息价值的标准流程</h3><ol>
+ <li>无信息：用先验算每个行动的期望，取最优 → V₀。</li>
+ <li>完全信息：每个状态都选对，按先验加权 → V_PI。EVPI = V_PI − V₀。</li>
+ <li>不完美信息：先算 P(信号)，再用贝叶斯求每个信号下的后验，每个信号下选最优，再按 P(信号) 加权 → V_SI。</li>
+ <li>收集信息有代价（时间、成功率打折、费用）：比较 “V_SI 扣除代价” 与 V₀。</li></ol></div>
+ <div class="box tpl"><h3>贝叶斯</h3><p class="mono">P(H|E) = P(E|H)P(H) / [P(E|H)P(H) + P(E|¬H)P(¬H)]</p><p>性质：P(B|A) &gt; P(B) ⇔ P(A|B) &gt; P(A)（两者都等价于 P(A∩B) &gt; P(A)P(B)）。</p></div>`,
+ qs:[
+ {stem:'<b>情境</b>：无人机掉在 A 谷或 B 谷，先验 P(A)=0.6。你只能搜一个谷，搜对就一定找到（效用 1），搜错效用 0。不收集信息时，最优选择和期望效用是：',
+  opts:['搜 A，0.6','搜 B，0.4','掷硬币，0.5','搜 A，1','搜 B，0.6'],a:0,exp:'搜 A 的期望 0.6，搜 B 的期望 0.4。'},
+ {stem:'同上。完全信息的价值（EVPI）是：',opts:['0','0.2','0.4','0.6','1'],a:2,exp:'有完全信息总能搜对，期望 1。EVPI = 1 − 0.6 = 0.4。'},
+ {stem:'同上。传感器不完美：无人机在 A 时显示 “A” 的概率 0.8；在 B 时显示 “A” 的概率 0.3。看到 “A” 后，P(在 A) 是：',
+  opts:['0.6','0.67','0.72','0.8','0.9'],a:3,exp:'P(“A”) = 0.6×0.8 + 0.4×0.3 = 0.6。P(A|“A”) = 0.48 / 0.6 = 0.8。'},
+ {stem:'同上传感器。按信号行动（显示 A 搜 A，显示 B 时再判断）的期望效用是：',opts:['0.60','0.68','0.76','0.80','1.00'],a:2,
+  exp:'P(“B”) = 0.4，P(A|“B”) = 0.12/0.4 = 0.3，所以显示 B 时搜 B，成功 0.7。总期望 = 0.6×0.8 + 0.4×0.7 = 0.76。'},
+ {stem:'同上。使用传感器会耽误时间，使“搜对后找到”的概率按比例打折。折扣最多约为多少时，用传感器仍然值得？',opts:['约 10%','约 16%','约 21%','约 25%','约 40%'],a:2,
+  exp:'用传感器的期望 = 0.76×(1 − d)，不用 = 0.6。0.76(1−d) ≥ 0.6 ⇒ d ≤ 1 − 0.6/0.76 ≈ 21%。'},
+ {stem:'得知信息 A 后事件 B 的可能性变大了，即 P(B|A) &gt; P(B)。下面哪一项一定成立？',opts:['P(B) &lt; P(A)','P(A|B) &gt; P(A)','P(A|B) &lt; P(B|A)','P(B|A) &gt; P(A)','P(A) &gt; P(B)'],a:1,
+  exp:'P(B|A) &gt; P(B) ⇔ P(A∩B) &gt; P(A)P(B) ⇔ P(A|B) &gt; P(A)。其余选项都依赖具体数值。'}
+ ]
+},
+{
+ id:'risk', name:'Bayes 决策与概率建模', stars:2, n:0, share:'quiz 常见', weeks:'第 4 周',
+ how:'期末里分散出现（2024 冰淇淋题），quiz 题库里较多：期望值建模、Bayes 值与 Maximin 值比较、该不该猜选择题。',
+ know:`
+ <div class="box tpl"><h3>要点</h3><ul>
+ <li>Bayes 规则：给定概率，选期望值最大的行动；它的期望值叫 Bayes 值。</li>
+ <li>对任意概率分布：Bayes 值 ≥ Maximin 值（Maximin 行动的期望不低于它的最坏值，Bayes 行动的期望又不低于它）。</li>
+ <li>无差别概率：令两个行动的期望相等，解出 p。</li>
+ <li>“乘以概率的遗憾”就是 Bayes 遗憾，最小化它和最大化期望收益选出同一个行动。</li></ul></div>`,
+ qs:[
+ {stem:'选择题 5 个选项、满分 2 分，答错扣 0.5 分，不答 0 分。完全随机猜的期望得分是：',opts:['−0.1','0','0.1','0.4','0.5'],a:1,exp:'(1/5)×2 + (4/5)×(−0.5) = 0.4 − 0.4 = 0。猜与不猜无差别。'},
+ {stem:'同上，如果能排除一个错误选项再在剩下 4 个里随机猜，期望得分是：',opts:['0','0.125','0.25','0.5','−0.125'],a:1,exp:'(1/4)×2 + (3/4)×(−0.5) = 0.5 − 0.375 = 0.125 &gt; 0，应该猜。'},
+ {stem:'早上买 A 牌冰淇淋 $3（一定有货）。下午 A 打折为 $2，但有概率 1−p 卖完，卖完只能买 B 牌 $4。p 为多少时早上买和下午买无差别（只看价格）？',
+  opts:['p = 1/4','p = 1/3','p = 1/2','p = 2/3','p = 3/4'],a:2,exp:'下午期望价格 = 2p + 4(1−p) = 4 − 2p。令 4 − 2p = 3 ⇒ p = 1/2。p 更大时下午买更省。'},
+ {stem:'关于 Bayes 值与 Maximin 值，下列哪项对<b>任意</b>概率分布都成立？',opts:['Bayes 值 ≥ Maximin 值','Bayes 值 ≤ Maximin 值','两者相等','大小取决于分布','Bayes 行动一定就是 Maximin 行动'],a:0,
+  exp:'Maximin 行动的期望 ≥ 它的最坏结果 = Maximin 值；Bayes 行动的期望又 ≥ 任何行动的期望。所以 Bayes 值 ≥ Maximin 值。'}
+ ]
+}
+];
+
+// ---------- 状态 ----------
+var KEY='gsoe9210-prep-v1', st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var L='ABCDE';
+function stars(n){return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n)}
+
+// ---------- 渲染 ----------
+var bars=document.getElementById('bars'), maxN=32;
+MODS.filter(function(m){return m.n}).forEach(function(m){
+  var d=document.createElement('div');d.className='bar';
+  d.innerHTML='<span>'+m.name.split('：')[0].split('（')[0]+'</span><span class="tr"><i style="width:'+(m.n/maxN*100)+'%"></i></span><span class="n">'+m.n+' 题</span>';
+  bars.appendChild(d);
+});
+var nav=document.getElementById('nav'), host=document.getElementById('mods');
+MODS.forEach(function(m){
+  var a=document.createElement('a');a.href='#'+m.id;a.id='nav-'+m.id;
+  a.innerHTML='<span>'+m.name+'</span><span class="st">'+stars(m.stars)+'</span><span class="ct" id="ct-'+m.id+'"></span><span class="pg"><i id="pg-'+m.id+'"></i></span>';
+  nav.appendChild(a);
+  var s=document.createElement('section');s.className='mod';s.id=m.id;
+  var h='<div class="mhead"><h2>'+m.name+'</h2><div class="meta"><span class="tag imp">重要程度 '+stars(m.stars)+'</span><span class="tag">三年真题 '+(m.n?m.n+' 题 · '+m.share:m.share)+'</span><span class="tag">复习站 '+m.weeks+'</span></div><p class="why"><b>怎么考：</b>'+m.how+'</p></div>';
+  h+='<div class="know">'+m.know+'</div>';
+  h+='<div class="drill"><div class="drill-h"><h3>真题同型练习</h3><span class="note" id="sc-'+m.id+'"></span></div>';
+  m.qs.forEach(function(q,i){
+    var qid=m.id+'-'+i;
+    h+='<div class="q" id="q-'+qid+'"><div class="qh"><b>'+(i+1)+'</b><span>'+m.name.split('：')[0].split('（')[0]+'</span></div><div class="stem">'+q.stem+'</div><div class="opts">';
+    q.opts.forEach(function(o,j){h+='<button class="opt" data-q="'+qid+'" data-j="'+j+'" id="o-'+qid+'-'+j+'"><span class="k">'+L[j]+'</span><span>'+o+'</span></button>'});
+    h+='</div><div class="exp" id="e-'+qid+'" hidden></div></div>';
+  });
+  h+='</div>';
+  s.innerHTML=h;host.appendChild(s);
+});
+var sheetNav=document.createElement('a');sheetNav.href='#sheet';sheetNav.innerHTML='<span>考前速查卡</span><span class="st"></span>';nav.appendChild(sheetNav);
+
+function find(qid){var p=qid.split('-'),m=MODS.filter(function(x){return x.id===p[0]})[0];return {m:m,q:m.qs[+p[1]]}}
+function show(qid,pick){
+  var f=find(qid),q=f.q,box=document.getElementById('q-'+qid),ok=pick===q.a;
+  q.opts.forEach(function(_,j){var b=document.getElementById('o-'+qid+'-'+j);b.disabled=true;b.classList.toggle('ok',j===q.a);b.classList.toggle('no',j===pick&&!ok)});
+  box.classList.toggle('right',ok);box.classList.toggle('wrong',!ok);
+  var e=document.getElementById('e-'+qid);e.hidden=false;
+  e.innerHTML='<p><b class="'+(ok?'res-ok':'res-no')+'">'+(ok?'正确':'不对，正确答案是 '+L[q.a])+'</b></p><div>'+q.exp+'</div>'+(ok?'':'<p><button class="chip" data-retry="'+qid+'">重做这题</button></p>');
+}
+function clearQ(qid){
+  var f=find(qid),box=document.getElementById('q-'+qid);
+  f.q.opts.forEach(function(_,j){var b=document.getElementById('o-'+qid+'-'+j);b.disabled=false;b.classList.remove('ok','no')});
+  box.classList.remove('right','wrong');document.getElementById('e-'+qid).hidden=true;
+}
+function tally(){
+  var td=0,tr=0,tt=0;
+  MODS.forEach(function(m){
+    var d=0,r=0;m.qs.forEach(function(q,i){var k=st[m.id+'-'+i];if(k!==undefined){d++;if(k===q.a)r++}});
+    td+=d;tr+=r;tt+=m.qs.length;
+    document.getElementById('ct-'+m.id).textContent=r+'/'+m.qs.length;
+    document.getElementById('pg-'+m.id).style.width=(r/m.qs.length*100)+'%';
+    document.getElementById('sc-'+m.id).textContent='做对 '+r+' / '+m.qs.length+(d>r?'，错 '+(d-r):'');
+  });
+  document.getElementById('totalTxt').textContent='已做 '+td+' / '+tt+' 题 · 做对 '+tr;
+}
+host.addEventListener('click',function(ev){
+  var b=ev.target.closest('.opt');
+  if(b&&!b.disabled){var qid=b.dataset.q,j=+b.dataset.j;st[qid]=j;save();show(qid,j);tally();return}
+  var r=ev.target.closest('[data-retry]');
+  if(r){var id=r.dataset.retry;delete st[id];save();clearQ(id);tally()}
+});
+Object.keys(st).forEach(function(k){try{if(document.getElementById('q-'+k))show(k,st[k])}catch(e){}});
+tally();
+
+var hd=document.getElementById('hideDone');
+hd.addEventListener('click',function(){var on=hd.getAttribute('aria-pressed')!=='true';hd.setAttribute('aria-pressed',on);document.getElementById('main').classList.toggle('hide-done',on)});
+var rb=document.getElementById('resetBtn'),rn=document.getElementById('resetNote'),armed=false;
+rb.addEventListener('click',function(){
+  if(!armed){armed=true;rb.textContent='确认清空';rn.hidden=false;return}
+  Object.keys(st).forEach(clearQ);st={};save();tally();armed=false;rb.textContent='清空记录';rn.hidden=true;
+});
+
+// 当前模块高亮
+var secs=MODS.map(function(m){return document.getElementById(m.id)});
+function hl(){var y=window.scrollY+120,cur=null;secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});
+  MODS.forEach(function(m){document.getElementById('nav-'+m.id).classList.toggle('on',m.id===cur)})}
+window.addEventListener('scroll',hl,{passive:true});hl();
+})();
+</script>
+</body>
+</html>

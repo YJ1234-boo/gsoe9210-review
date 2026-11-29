@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="工程决策">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="apple-touch-icon" href="icon-180.png">
-  <script>window.GSOE_BUILD = {"offline":true,"kind":"app","version":"14f8045a48cb"};</script>
+  <script>window.GSOE_BUILD = {"offline":true,"kind":"app","version":"14f8045a48cb-exam1"};</script>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzFkMWIxOCIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y2ZjRlZSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cmVjdCB4PSI1IiB5PSIxMi41IiB3aWR0aD0iNi41IiBoZWlnaHQ9IjYuNSIgcng9IjEuNSIvPgogICAgPHBhdGggZD0iTTExLjUgMTZoMy41TTE1IDl2MTRNMTUgOWg0TTE1IDIzaDQiLz4KICAgIDxjaXJjbGUgY3g9IjIzIiBjeT0iOSIgcj0iMyIvPjxjaXJjbGUgY3g9IjIzIiBjeT0iMjMiIHI9IjMiLz4KICA8L2c+Cjwvc3ZnPgo=" type="image/svg+xml">
   <style data-from="assets/css/base.css">
 /* =========================================================================
@@ -19369,6 +19369,7 @@ html[data-mode="dark"] .wg-ans > summary { color: var(--accent); }
     page.appendChild(el('div', { class: 'sec-title', html: '<h2>随手可用</h2>' }));
     var tools = el('section', { class: 'tools-row' });
     [
+      ['exam.html', 'target', '期末冲刺', '按三年真题频率标重要程度，57 道真题同型题，即时判分。'],
       ['#/practice', 'target', '练习场', '按题型随机出题，做完给分步解答。想练多少练多少。'],
       ['#/sheet', 'bolt', '速查表', '每周的定义、公式和做题步骤，压成一页。'],
       ['#/glossary', 'list', '术语表', '中英对照。考试是英文，术语要认得、写得出。'],
@@ -20525,7 +20526,8 @@ html[data-mode="dark"] .wg-ans > summary { color: var(--accent); }
       ['review', '#/review', 'repeat', '复习中心', due],
       ['practice', '#/practice', 'target', '练习场'],
       ['sheet', '#/sheet', 'bolt', '速查表'],
-      ['glossary', '#/glossary', 'list', '术语表']
+      ['glossary', '#/glossary', 'list', '术语表'],
+      ['exam', 'exam.html', 'target', '期末冲刺']
     ].forEach(function (n) {
       var a = el('a', { class: 'nav-item' + (route.name === n[0] ? ' is-active' : ''), href: n[1], html: icon(n[2]) + '<span>' + n[3] + '</span>' + (n[4] ? '<span class="pill" title="现在可以复习的条目数">' + n[4] + '</span>' : '') });
       if (route.name === n[0]) a.setAttribute('aria-current', 'page');
