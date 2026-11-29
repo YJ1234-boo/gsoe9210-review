@@ -6,132 +6,167 @@
 <meta name="robots" content="noindex, nofollow">
 <title>期末冲刺 · GSOE9210 复习站</title>
 <link rel="icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<script>
+(function(){var r=document.documentElement,t='auto';try{t=JSON.parse(localStorage.getItem('gsoe.theme')||'"auto"')}catch(e){}
+if(t!=='light'&&t!=='dark'){var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')t=a}
+function set(){var d=t==='dark';if(t!=='light'&&t!=='dark'){try{d=matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}}r.setAttribute('data-mode',d?'dark':'light')}
+set();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',set)}catch(e){}})();
+</script>
 <style>
-/* Layout: sticky left rail = exam map (modules sorted by weight, with progress); right = module sheets, each "know → template → traps → drill". */
+/* 与「工程决策 · GSOE9210 复习站」同一套设计：暖色纸张底、墨色文字、衬线标题、一种蓝色强调色。
+   布局：左侧是和原站一样的浅色侧栏（模块目录 + 进度），右侧是正文。 */
 :root{
-  --bg:#f2f4f3; --surface:#ffffff; --surface-2:#f7f9f8; --ink:#16201c; --ink-2:#4a5752; --ink-3:#7c8a85;
-  --line:#dce3e0; --accent:#0f6b5c; --accent-ink:#ffffff; --accent-soft:#dcefea;
-  --star:#b7791f; --star-soft:#f6ead3; --ok:#1f7a4a; --ok-soft:#e1f2e8; --bad:#b4372f; --bad-soft:#f8e3e1;
-  --font-head:"Space Grotesk","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
-  --font-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",Roboto,sans-serif;
-  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-serif:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  --font-math:"STIX Two Text","STIX Two Math",STIXGeneral,"Cambria Math","Times New Roman","Songti SC",serif;
+  --font-mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  --bg:#f6f4ee; --bg-2:#efece4; --surface:#ffffff; --surface-2:#faf8f3; --surface-3:#f3f0e8;
+  --ink:#1d1b18; --ink-2:#4b4740; --ink-3:#857f74; --ink-4:#b1ab9f; --line:#e4dfd4; --line-2:#d3ccbe;
+  --accent:#3355d4; --accent-2:#2443b8; --accent-ink:#ffffff; --accent-soft:#e8edfc; --accent-line:#c5d1f6;
+  --ok:#1a8754; --ok-soft:#e2f4ea; --ok-line:#b5dfc7; --bad:#c5352b; --bad-soft:#fbe9e6; --bad-line:#f1c3bd;
+  --warn:#a86400; --warn-soft:#fcf1dc; --warn-line:#f0d9a8; --violet:#6741d9; --violet-soft:#eee9fb; --violet-line:#d3c7f5;
+  --radius:14px;
+  --shadow-1:0 1px 2px rgba(31,27,20,.06),0 1px 1px rgba(31,27,20,.04);
+  --shadow-2:0 8px 24px -8px rgba(31,27,20,.16),0 2px 6px rgba(31,27,20,.06);
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#101513; --surface:#18201d; --surface-2:#1d2622; --ink:#e5ece9; --ink-2:#a8b5b0; --ink-3:#7d8b86;
-  --line:#2a3531; --accent:#52c4a9; --accent-ink:#0c1a16; --accent-soft:#163a31;
-  --star:#e4ac4e; --star-soft:#3a2e17; --ok:#62cc8f; --ok-soft:#173826; --bad:#f07d73; --bad-soft:#40201d; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#101513; --surface:#18201d; --surface-2:#1d2622; --ink:#e5ece9; --ink-2:#a8b5b0; --ink-3:#7d8b86;
-  --line:#2a3531; --accent:#52c4a9; --accent-ink:#0c1a16; --accent-soft:#163a31;
-  --star:#e4ac4e; --star-soft:#3a2e17; --ok:#62cc8f; --ok-soft:#173826; --bad:#f07d73; --bad-soft:#40201d; color-scheme:dark}
-*{box-sizing:border-box}
+:root[data-mode="dark"],:root[data-theme="dark"]{
+  --bg:#131416; --bg-2:#0e0f11; --surface:#1b1d20; --surface-2:#202227; --surface-3:#272a30;
+  --ink:#eceae4; --ink-2:#bcb9b0; --ink-3:#8b877f; --ink-4:#5f5c56; --line:#2c2f34; --line-2:#3b3f46;
+  --accent:#8ea4ff; --accent-2:#a9baff; --accent-ink:#0c1124; --accent-soft:#1c2545; --accent-line:#2f3d73;
+  --ok:#4fc68d; --ok-soft:#11301f; --ok-line:#1f5236; --bad:#ff8274; --bad-soft:#3a1915; --bad-line:#6b2b24;
+  --warn:#f0b34e; --warn-soft:#36270d; --warn-line:#5f4516; --violet:#ab98ff; --violet-soft:#241d44; --violet-line:#3d3270;
+  --shadow-1:0 1px 2px rgba(0,0,0,.4); --shadow-2:0 10px 28px -10px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.3);
+  color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-mode]):not([data-theme="light"]){
+  --bg:#131416; --bg-2:#0e0f11; --surface:#1b1d20; --surface-2:#202227; --surface-3:#272a30;
+  --ink:#eceae4; --ink-2:#bcb9b0; --ink-3:#8b877f; --ink-4:#5f5c56; --line:#2c2f34; --line-2:#3b3f46;
+  --accent:#8ea4ff; --accent-2:#a9baff; --accent-ink:#0c1124; --accent-soft:#1c2545; --accent-line:#2f3d73;
+  --ok:#4fc68d; --ok-soft:#11301f; --ok-line:#1f5236; --bad:#ff8274; --bad-soft:#3a1915; --bad-line:#6b2b24;
+  --warn:#f0b34e; --warn-soft:#36270d; --warn-line:#5f4516; --violet:#ab98ff; --violet-soft:#241d44; --violet-line:#3d3270;
+  --shadow-1:0 1px 2px rgba(0,0,0,.4); --shadow-2:0 10px 28px -10px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.3);
+  color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 img{max-width:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15.5px;line-height:1.7;margin:0}
-.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;max-width:1180px;margin:0 auto;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--font-head);text-wrap:balance;line-height:1.3;margin:0}
-h1{font-size:30px;letter-spacing:-.01em}
-h2{font-size:23px}
-h3{font-size:16.5px;margin-top:6px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3{margin:0;line-height:1.3;font-weight:700;letter-spacing:-.005em;text-wrap:balance}
+h2{font-family:var(--font-serif);font-size:clamp(1.55rem,3vw,2rem)}
+h3{font-size:1.02rem}
 p{margin:0}
-a{color:var(--accent)}
-.mono,table,code{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-code{font-size:.92em;background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
-i.v{font-family:"Times New Roman",Georgia,serif;font-size:1.06em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:var(--font-math);font-size:1.04em}
+i.v{font-family:var(--font-math);font-size:1.06em}
 
-/* rail */
-.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 20px);align-self:start;display:flex;flex-direction:column;gap:14px}
-.brand{display:flex;flex-direction:column;gap:2px}
-.brand small{color:var(--ink-3);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{display:grid;grid-template-columns:284px minmax(0,1fr);min-height:100vh}
+/* 侧栏：和原站一样的浅一档底色 */
+.rail{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--bg-2);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px;padding:18px 12px 18px max(12px,env(safe-area-inset-left,0px))}
+.back{font-size:.85rem;color:var(--ink-3);padding:0 8px}
+.back:hover{color:var(--ink)}
+.brand{display:flex;flex-direction:column;padding:0 8px}
+.brand small{font-size:.74rem;color:var(--ink-3);letter-spacing:.04em}
+.brand h1{font-family:var(--font-serif);font-size:1.3rem}
 .nav{display:flex;flex-direction:column;gap:2px}
-.nav a{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.35}
-.nav a:hover{background:var(--surface)}
-.nav a.on{background:var(--accent-soft)}
-.nav .st{color:var(--star);font-size:11.5px;letter-spacing:1px}
-.nav .pg{grid-column:1/-1;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
-.nav .pg i{display:block;height:100%;background:var(--accent);width:0}
-.nav .ct{color:var(--ink-3);font-size:12px;font-family:var(--font-mono)}
-.total{font-size:13px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.nav a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:8px 10px;border-radius:9px;color:var(--ink-2);font-size:.9rem;font-weight:500;line-height:1.4}
+.nav a:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);text-decoration:none;color:var(--ink)}
+.nav a.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1);font-weight:600}
+.nav .st{color:var(--warn);font-size:.72rem;letter-spacing:1px}
+.nav .ct{color:var(--ink-3);font-size:.75rem;font-variant-numeric:tabular-nums}
+.nav .pg{grid-column:1/-1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.nav .pg i{display:block;height:100%;background:var(--accent);width:0;border-radius:4px}
+.total{margin-top:auto;font-size:.82rem;color:var(--ink-3);border-top:1px solid var(--line);padding:12px 8px 0;display:flex;flex-direction:column;gap:8px}
 .btns{display:flex;gap:6px;flex-wrap:wrap}
-button{font:inherit}
-.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
-.chip:hover{border-color:var(--accent)}
-.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 11px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-size:.84rem;font-weight:600;box-shadow:var(--shadow-1)}
+.chip:hover{border-color:var(--ink-4)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-main{display:flex;flex-direction:column;gap:40px;min-width:0}
+main{display:flex;flex-direction:column;gap:44px;min-width:0;max-width:920px;width:100%;margin:0 auto;padding-block:36px 96px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .hero{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.hero h2{font-size:clamp(1.9rem,4vw,2.6rem)}
 .hero p{color:var(--ink-2)}
 .lede b{color:var(--ink)}
+.note{font-size:.86rem;color:var(--ink-3)}
 
-/* weight map */
-.map{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
-.bars{display:flex;flex-direction:column;gap:8px}
-.bar{display:grid;grid-template-columns:150px 1fr 52px;gap:10px;align-items:center;font-size:13.5px}
-.bar .tr{height:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:3px;overflow:hidden}
-.bar .tr i{display:block;height:100%;background:var(--accent)}
-.bar .n{font-family:var(--font-mono);text-align:right;color:var(--ink-2)}
-.note{font-size:13px;color:var(--ink-3)}
+.card,.map{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-1);padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 52px;gap:12px;align-items:center;font-size:.9rem}
+.bar .tr{height:10px;background:var(--surface-3);border-radius:6px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.bar .n{text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums}
 
-/* module */
-section.mod{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
-.mhead{display:flex;flex-direction:column;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:12px}
-.mhead .meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
-.tag{border-radius:4px;padding:1px 8px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
-.tag.imp{background:var(--star-soft);border-color:transparent;color:var(--star);font-weight:600;letter-spacing:.5px}
-.why{color:var(--ink-2);max-width:760px}
-.know{display:flex;flex-direction:column;gap:12px;max-width:780px}
-.know ul,.know ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
-.box{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
-.box.tpl{border-left:4px solid var(--accent)}
-.box.trap{border-left:4px solid var(--bad)}
-.box h3{margin:0;font-size:14.5px;letter-spacing:.02em}
-.box.trap h3{color:var(--bad)}
-.box.tpl h3{color:var(--accent)}
-.tw{overflow-x:auto}
-table{border-collapse:collapse;font-size:13.5px;margin:2px 0}
-th,td{border:1px solid var(--line);padding:4px 10px;text-align:center;white-space:nowrap}
-th{background:var(--surface-2);font-weight:600}
+/* 讲解卡片（同原站 callout）：步骤=蓝，易错=红，怎么考=紫 */
+.box{--k:var(--accent);--k-soft:var(--accent-soft);--k-line:var(--accent-line);position:relative;border-radius:var(--radius);background:var(--k-soft);border:1px solid var(--k-line);padding:15px 18px 16px 20px;display:flex;flex-direction:column;gap:6px}
+.box::before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--k)}
+.box h3{font-size:.74rem;font-weight:700;letter-spacing:.1em;color:var(--k)}
+.box.trap{--k:var(--bad);--k-soft:var(--bad-soft);--k-line:var(--bad-line)}
+.box.plan{--k:var(--ok);--k-soft:var(--ok-soft);--k-line:var(--ok-line)}
+.box.plain{--k:var(--ink-3);--k-soft:var(--surface);--k-line:var(--line);box-shadow:var(--shadow-1)}
+.box ul,.box ol,.know ul,.know ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:3px}
+
+section.mod{display:flex;flex-direction:column;gap:20px;scroll-margin-top:20px}
+.mhead{display:flex;flex-direction:column;gap:10px}
+.mhead .meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:var(--surface-3);color:var(--ink-2);font-size:.78rem;font-weight:500;line-height:1.5}
+.tag.imp{background:var(--warn-soft);color:var(--warn);font-weight:700;letter-spacing:.5px}
+.why{--k:var(--violet);position:relative;border-radius:var(--radius);background:var(--violet-soft);border:1px solid var(--violet-line);padding:13px 18px 14px 20px;color:var(--ink)}
+.why::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:var(--violet)}
+.why b{color:var(--violet)}
+.know{display:flex;flex-direction:column;gap:14px;max-width:760px}
+
+/* 决策表（同原站 .dt） */
+.tw{overflow-x:auto;padding:2px;margin:2px 0}
+table{border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line-2);border-radius:12px;font-variant-numeric:tabular-nums;font-size:.95rem;line-height:1.35;box-shadow:var(--shadow-1);overflow:hidden}
+th,td{padding:8px 14px;text-align:center;border-bottom:1px solid var(--line);border-right:1px solid var(--line);white-space:nowrap}
+tr>:last-child{border-right:0}
+tr:last-child>*{border-bottom:0}
+tr:first-child th{background:var(--surface-2);color:var(--ink-2);font-weight:600;font-size:.88rem}
+tr th:first-child{background:var(--surface-2);font-weight:650}
 td.l,th.l{text-align:left}
 
-/* drill */
-.drill{display:flex;flex-direction:column;gap:14px}
-.drill-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.drill-h h3{font-size:17px}
-.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+/* 题目（同原站 .quiz / .opt） */
+.drill{display:flex;flex-direction:column;gap:16px}
+.drill-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.drill-h h3{font-family:var(--font-serif);font-size:1.3rem}
+.q{border-radius:var(--radius);background:var(--surface);border:1.5px solid var(--line-2);box-shadow:var(--shadow-1);padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
 .q.right{border-color:var(--ok)}
-.q.wrong{border-color:var(--bad)}
-.q .qh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3)}
-.q .qh b{font-family:var(--font-mono);color:var(--ink);font-size:13px}
-.q .stem{display:flex;flex-direction:column;gap:8px}
-.opts{display:flex;flex-direction:column;gap:6px}
-.opt{display:flex;gap:10px;text-align:left;align-items:flex-start;width:100%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;line-height:1.5}
-.opt:hover:not(:disabled){border-color:var(--accent)}
-.opt .k{font-family:var(--font-mono);color:var(--ink-3);min-width:1.2em}
+.q.wrong{border-color:var(--bad-line)}
+.q .qh{display:flex;gap:8px;align-items:center;font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.q .qh b{font-weight:700}
+.q .stem{display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:1.02rem}
+.q .stem table{font-weight:400}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:left;padding:10px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);line-height:1.65;font-size:.98rem;transition:border-color .14s,background .14s,transform .08s}
+.opt:hover:not(:disabled){border-color:var(--accent-line);background:var(--surface)}
+.opt:active:not(:disabled){transform:scale(.995)}
 .opt:disabled{cursor:default}
-.opt.ok{background:var(--ok-soft);border-color:var(--ok)}
-.opt.no{background:var(--bad-soft);border-color:var(--bad)}
-.exp{border-top:1px dashed var(--line);padding-top:10px;color:var(--ink-2);display:flex;flex-direction:column;gap:6px}
+.opt .k{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line-2);font-size:.78rem;font-weight:700;color:var(--ink-3);margin-top:1px}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.exp{border-radius:11px;padding:12px 14px 13px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--ink-2);display:flex;flex-direction:column;gap:6px;font-size:.97rem}
+.q.right .exp{background:var(--ok-soft);border-color:var(--ok-line)}
+.q.wrong .exp{background:var(--bad-soft);border-color:var(--bad-line)}
 .exp b.res-ok{color:var(--ok)} .exp b.res-no{color:var(--bad)}
 .hide-done .q.right{display:none}
 
-.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.sheet .box{font-size:14px}
-.plan ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.sheet .box{font-size:.92rem}
 
-@media (max-width:860px){
-  .wrap{grid-template-columns:minmax(0,1fr);gap:20px}
-  .rail{position:static}
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
   .nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
-  .nav a{min-width:150px;background:var(--surface);border:1px solid var(--line)}
-  .bar{grid-template-columns:110px 1fr 44px}
+  .nav a{min-width:156px;background:var(--surface);box-shadow:var(--shadow-1)}
+  .total{margin-top:0}
+  main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 72px}
+  .bar{grid-template-columns:104px minmax(0,1fr) 44px}
 }
-@media (prefers-reduced-motion:no-preference){.opt,.chip{transition:border-color .15s,background .15s}}
-.back{font-size:13px;text-decoration:none}
-.back:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -152,6 +187,7 @@ td.l,th.l{text-align:left}
 
   <main id="main">
     <header class="hero" id="top">
+      <div class="eyebrow">GSOE9210 · Final Exam</div>
       <h2>学完就上考场</h2>
       <p class="lede">知识点以 <a href="./">本站</a> 第 1–10 周的内容为底本，压缩成考试要用的部分。每个模块按 <b>2022 / 2023 / 2024 三套期末真题（共 122 道选择题）</b> 的出题频率标了重要程度，后面接一组和真题同结构、换了数字的练习题。点选项即判分，附完整解析。</p>
       <p class="note">期末全是单选题，约 40 题。很多题组三年几乎原样重复，五星模块请练到闭眼都能做对。</p>
@@ -164,7 +200,7 @@ td.l,th.l{text-align:left}
     </section>
 
     <section class="box plan" aria-labelledby="planH">
-      <h3 id="planH">建议顺序（约 6–8 小时）</h3>
+      <h3 id="planH">建议顺序 · 约 6–8 小时</h3>
       <ol>
         <li><b>先刷五星：</b>决策规则与决策树 → 混合策略 → 非零和博弈。这三块占卷面一半以上，题型最固定。</li>
         <li><b>再做四星：</b>归一化效用、零和博弈。重点是步骤别出错。</li>
@@ -178,7 +214,7 @@ td.l,th.l{text-align:left}
     <section class="mod" id="sheet">
       <div class="mhead"><h2>考前速查卡</h2><p class="why">考场上要反应出来的全部公式和判断口诀。</p></div>
       <div class="sheet">
-        <div class="box"><h3>五条规则（收益越大越好）</h3>
+        <div class="box plain"><h3>五条规则（收益越大越好）</h3>
           <ul>
             <li>Maximin：每行取最小，再取最大</li>
             <li>MaxiMax：每行取最大，再取最大</li>
@@ -186,7 +222,7 @@ td.l,th.l{text-align:left}
             <li>Laplace：每行平均，取最大</li>
             <li>Regret：每列最大值 − 本格 → 每行取最大遗憾 → 取最小</li>
           </ul><p class="note">表里是成本时，“最好”=最小值，反着来。</p></div>
-        <div class="box"><h3>两行动混合（A=(a₁,a₂), B=(b₁,b₂)）</h3>
+        <div class="box plain"><h3>两行动混合（A=(a₁,a₂), B=(b₁,b₂)）</h3>
           <ul>
             <li>有一个占优 → 直接选它</li>
             <li>以下设 s₁ 上 B 好（b₁&gt;a₁）、s₂ 上 A 好（a₂&gt;b₂）</li>
@@ -194,7 +230,7 @@ td.l,th.l{text-align:left}
             <li>Regret 混合：令两状态遗憾相等，A:B = (a₂−b₂):(b₁−a₁)，没有占优时一定是真混合</li>
             <li>条件不够定死 → 选 inconclusive</li>
           </ul></div>
-        <div class="box"><h3>效用</h3>
+        <div class="box plain"><h3>效用</h3>
           <ul>
             <li>归一化：u(最差)=0，u(最好)=1</li>
             <li>$x ~ [p:最好; 1−p:最差] ⇒ u(x)=p</li>
@@ -202,20 +238,20 @@ td.l,th.l{text-align:left}
             <li>RP = EMV − CE；凹(厌恶) RP&gt;0，凸(爱好) RP&lt;0，线性 RP=0</li>
             <li>u 做正线性变换（a·u+b, a&gt;0）CE 不变</li>
           </ul></div>
-        <div class="box"><h3>零和博弈（数字是行玩家收益）</h3>
+        <div class="box plain"><h3>零和博弈（数字是行玩家收益）</h3>
           <ul>
             <li>行弱劣：另一行处处 ≥ 且至少一处 &gt;</li>
             <li>列弱劣：另一列处处 ≤ 且至少一处 &lt;（列玩家想要小）</li>
             <li>鞍点：本行最小 且 本列最大</li>
             <li>所有鞍点数值相同 = 博弈的值</li>
           </ul></div>
-        <div class="box"><h3>非零和博弈</h3>
+        <div class="box plain"><h3>非零和博弈</h3>
           <ul>
             <li>纯纳什均衡：行玩家在该列取到最大，且列玩家在该行取到最大（两个都划线）</li>
             <li>Pareto 最优：没有别的格子让两人都不变差、至少一人变好</li>
             <li>囚徒困境：唯一均衡，但不是 Pareto 最优</li>
           </ul></div>
-        <div class="box"><h3>贝叶斯与信息</h3>
+        <div class="box plain"><h3>贝叶斯与信息</h3>
           <ul>
             <li>P(H|E) = P(E|H)P(H) / P(E)</li>
             <li>P(E) = P(E|H)P(H) + P(E|¬H)P(¬H)</li>
@@ -245,12 +281,12 @@ var MODS=[
  <tr><td class="l">Hurwicz(α)</td><td class="l">α·行最大 + (1−α)·行最小，选最大</td><td class="l">α=1 即 MaxiMax，α=0 即 Maximin</td></tr>
  <tr><td class="l">Laplace</td><td class="l">各状态等可能，取行平均，选最大</td><td class="l">不充分理由原则</td></tr>
  <tr><td class="l">Savage miniMax Regret</td><td class="l">遗憾 = 该列最大值 − 本格；每行取最大遗憾，选最小</td><td class="l">怕后悔</td></tr></table></div>
- <div class="box tpl"><h3>决策树题的固定步骤</h3><ol>
+ <div class="box"><h3>决策树题的固定步骤</h3><ol>
  <li>列出所有<b>策略</b>（policy）：每个决策点都要写明选什么，例如“先谈判；若对方不加价，就起诉”。</li>
  <li>列出所有<b>状态组合</b>（对方加价 / 不加价且胜诉 / 不加价且败诉 …），作为表的列。</li>
  <li>填出 策略 × 状态 的结果表（树“压成表”），然后套五条规则。</li>
  <li>有费用 f：从涉及费用的策略的每一格减去 f，重算规则，找出偏好翻转的 f。</li></ol></div>
- <div class="box tpl"><h3>Hurwicz 的 α 区间</h3><p>每个行动的 Hurwicz 值是 α 的一次函数：H(α) = 最小 + α·(最大 − 最小)。两两令其相等求交点；“严格偏好某行动”就是它的直线在最上面的那段 α。</p></div>
+ <div class="box"><h3>Hurwicz 的 α 区间</h3><p>每个行动的 Hurwicz 值是 α 的一次函数：H(α) = 最小 + α·(最大 − 最小)。两两令其相等求交点；“严格偏好某行动”就是它的直线在最上面的那段 α。</p></div>
  <div class="box trap"><h3>常见失分</h3><ul>
  <li>遗憾按<b>列</b>算（同一状态下和最好的比），不是按行。</li>
  <li>表里是成本/时间（越小越好）时，Maximin 变成“比较最坏(最大)成本，选最小”。</li>
@@ -302,12 +338,12 @@ var MODS=[
  <p>表格固定为两个状态：A 在 s₁、s₂ 得 ${v('a')}₁、${v('a')}₂，B 得 ${v('b')}₁、${v('b')}₂。以比例 μ 选 A、1−μ 选 B，混合在两个状态的收益是：</p>
  <p class="mono">s₁: μ·a₁ + (1−μ)·b₁　　s₂: μ·a₂ + (1−μ)·b₂</p>
  <p>两条都是 μ 的直线。Maximin 混合就是在 [0,1] 上让“两条线中较低的那条”最高。</p>
- <div class="box tpl"><h3>Maximin 判定流程（考场直接用）</h3><ol>
+ <div class="box"><h3>Maximin 判定流程（考场直接用）</h3><ol>
  <li><b>有占优</b>（a₁≥b₁ 且 a₂≥b₂，至少一个严格）→ 选占优者。</li>
  <li>看每个纯行动的最坏状态。若 B 的最坏状态是 s₁（b₁&lt;b₂），且在 s₁ 上 A 比 B 差（a₁&lt;b₁），那么任何混合在 s₁ 都不超过 b₁，<b>只选 B</b>。A 同理。</li>
  <li>两条线一升一降并在 (0,1) 内相交 → <b>真混合</b>，令两状态收益相等：<span class="mono">μa₁+(1−μ)b₁ = μa₂+(1−μ)b₂</span>。</li>
  <li>给的条件不足以确定落在哪种情形 → <b>inconclusive</b>。</li></ol></div>
- <div class="box tpl"><h3>miniMax Regret 混合</h3>
+ <div class="box"><h3>miniMax Regret 混合</h3>
  <p>只要没有占优，Regret 下的最优<b>一定是真混合</b>。设 s₁ 上 B 更好、s₂ 上 A 更好：A 的遗憾 = (b₁−a₁, 0)，B 的遗憾 = (0, a₂−b₂)。混合后遗憾 = (μ(b₁−a₁), (1−μ)(a₂−b₂))，令其相等：</p>
  <p class="mono">A : B = (a₂ − b₂) : (b₁ − a₁)</p>
  <p>Maximin 的比例（同样情形且两线交叉）：<span class="mono">A : B = (b₁ − b₂) : (a₂ − a₁)</span>。两个比例一般<b>不相同</b>。</p></div>
@@ -339,16 +375,16 @@ var MODS=[
  how:'三年用的是同一组 A/B/C 三个 2×2 双矩阵，问：哪个有唯一纯均衡、哪个没有、哪个有多个、哪个的均衡全是 Pareto 最优。最后再问一个矩阵的性质（唯一均衡 / 非 Pareto 均衡 / 劣势策略）。',
  know:`
  <p>格子写成 (行玩家收益, 列玩家收益)。</p>
- <div class="box tpl"><h3>找纯纳什均衡：划线法</h3><ol>
+ <div class="box"><h3>找纯纳什均衡：划线法</h3><ol>
  <li>对每一列，在行玩家收益最大的格子的第一个数下划线。</li>
  <li>对每一行，在列玩家收益最大的格子的第二个数下划线。</li>
  <li>两个数都被划线的格子就是纯策略均衡。</li></ol></div>
- <div class="box tpl"><h3>Pareto 最优</h3><p>一个格子是 Pareto 最优：找不到另一个格子让两人都不变差且至少一人变好。判断“所有均衡都是 Pareto 最优”时，逐个均衡去跟其他三个格子比。</p></div>
- <div class="box tpl"><h3>三种典型结构（背下来）</h3><ul>
+ <div class="box"><h3>Pareto 最优</h3><p>一个格子是 Pareto 最优：找不到另一个格子让两人都不变差且至少一人变好。判断“所有均衡都是 Pareto 最优”时，逐个均衡去跟其他三个格子比。</p></div>
+ <div class="box"><h3>三种典型结构（背下来）</h3><ul>
  <li><b>协调型</b>（如性别之战）：两个纯均衡，通常都 Pareto 最优。</li>
  <li><b>猜硬币型</b>：每个格子都有一方想偏离 → 没有纯均衡（只有混合均衡）。</li>
  <li><b>囚徒困境</b>：双方都有严格占优策略 → 唯一均衡，但它被“合作”格 Pareto 占优，不是 Pareto 最优。</li></ul></div>
- <div class="box tpl"><h3>对手混合时的最优反应</h3><p>行玩家以 p : (1−p) 混合 P、Q。列玩家每个纯策略的期望收益 = p·(P 行收益) + (1−p)·(Q 行收益)，选大的。令两者相等可求列玩家无差别的 p。</p></div>
+ <div class="box"><h3>对手混合时的最优反应</h3><p>行玩家以 p : (1−p) 混合 P、Q。列玩家每个纯策略的期望收益 = p·(P 行收益) + (1−p)·(Q 行收益)，选大的。令两者相等可求列玩家无差别的 p。</p></div>
  <div class="box trap"><h3>常见失分</h3><ul><li>划线时行玩家比的是<b>同一列</b>里的第一个数，列玩家比的是<b>同一行</b>里的第二个数，别搞反。</li><li>零和博弈里每个格子都 Pareto 最优（一方得就是另一方失）。</li></ul></div>`,
  qs:[
  {stem:`三个双矩阵（行玩家 a₁/a₂，列玩家 b₁/b₂）：<div class="tw"><table><tr><th></th><th colspan="2">(A)</th><th></th><th colspan="2">(B)</th><th></th><th colspan="2">(C)</th></tr><tr><th></th><th>b₁</th><th>b₂</th><th></th><th>b₁</th><th>b₂</th><th></th><th>b₁</th><th>b₂</th></tr><tr><th>a₁</th><td>3,1</td><td>0,0</td><th>a₁</th><td>1,0</td><td>0,1</td><th>a₁</th><td>3,3</td><td>0,4</td></tr><tr><th>a₂</th><td>0,0</td><td>1,3</td><th>a₂</th><td>0,1</td><td>1,0</td><th>a₂</th><td>4,0</td><td>1,1</td></tr></table></div>哪个有<b>唯一</b>纯策略均衡？`,
@@ -373,15 +409,15 @@ var MODS=[
  id:'util', name:'归一化效用与偏好推断', stars:4, n:19, share:'≈16%', weeks:'第 5 周（+ 第 7 周）',
  how:'固定一组 5–6 题：给一张带概率的决策表（$90–$120），给几次“确定金额 ~ 彩票”的无差别，求归一化效用 → 选哪个行动 → 用分段线性估计风险溢价区间 → 只给“偏好”(不是无差别)时能否判断。',
  know:`
- <div class="box tpl"><h3>标准彩票法（参考彩票）</h3><ol>
+ <div class="box"><h3>标准彩票法（参考彩票）</h3><ol>
  <li>把最差结果的效用定为 0、最好的定为 1（例如 u($80)=0，u($120)=1）。</li>
  <li>若某人对 “确定的 $x” 和 “p 的机会得最好、否则最差” 无差别，则 <b>u($x) = p</b>。</li>
  <li>若彩票的两端不是最好/最差，用已知效用代入：u(x) = p·u(高) + (1−p)·u(低)。</li></ol></div>
- <div class="box tpl"><h3>接下来三步</h3><ul>
+ <div class="box"><h3>接下来三步</h3><ul>
  <li><b>选行动</b>：每个行动 EU = Σ P(状态)·u(结果)，选最大。</li>
  <li><b>CE（分段线性）</b>：找到 EU 落在哪两个已知效用之间，线性插值出金额。</li>
  <li><b>RP</b> = EMV − CE。效用曲线在直线之上（例如中点金额的效用 &gt; 0.5）就是风险厌恶，RP &gt; 0。</li></ul></div>
- <div class="box tpl"><h3>只有“偏好”时</h3><p>“宁要确定的 $x 也不要 [p: 最好; 1−p: 最差]” 只能推出 <b>u(x) &gt; p</b>（不等式）。用上下界代入各行动的 EU，若能分出大小就有结论，分不出就选“无法确定”。</p></div>
+ <div class="box"><h3>只有“偏好”时</h3><p>“宁要确定的 $x 也不要 [p: 最好; 1−p: 最差]” 只能推出 <b>u(x) &gt; p</b>（不等式）。用上下界代入各行动的 EU，若能分出大小就有结论，分不出就选“无法确定”。</p></div>
  <div class="box trap"><h3>常见失分</h3><ul><li>概率要用题目给的状态概率（如 “s₂ 是 s₁ 的两倍可能”要先换成 1/4, 1/2, 1/4）。</li><li>“四倍更可能得到 $120”表示 p = 4/5。</li></ul></div>`,
  qs:[
  {stem:`<b>情境</b>：状态概率 P(s₁)=1/4，P(s₂)=1/2，P(s₃)=1/4，结果是美元：<div class="tw"><table><tr><th></th><th>s₁</th><th>s₂</th><th>s₃</th></tr><tr><th>X</th><td>100</td><td>100</td><td>100</td></tr><tr><th>Y</th><td>90</td><td>110</td><td>100</td></tr><tr><th>Z</th><td>120</td><td>100</td><td>80</td></tr></table></div>Lin 对 “确定 $100” 与 “70% 得 $120，30% 得 $80” 无差别。归一化（u($80)=0，u($120)=1）后 u($100) 是：`,
@@ -407,16 +443,16 @@ var MODS=[
  how:'一个 4×4 零和矩阵问三件事：行弱劣、列弱劣、纯均衡个数；再加一个含参数 x 的 2×2 矩阵问：x=0 的鞍点、哪些 x 有纯策略解、哪些 x 有多个鞍点。',
  know:`
  <p>矩阵数字都是<b>行玩家</b>的收益；列玩家要它越小越好。</p>
- <div class="box tpl"><h3>弱劣势策略</h3><ul>
+ <div class="box"><h3>弱劣势策略</h3><ul>
  <li><b>行</b> aᵢ 被弱占优：存在另一行 aⱼ，每一列 aⱼ ≥ aᵢ，且至少一列严格 &gt;。</li>
  <li><b>列</b> bᵢ 被弱占优：存在另一列 bⱼ，每一行 bⱼ ≤ bᵢ，且至少一行严格 &lt;（方向反过来）。</li>
  <li>迭代剔除：删掉之后再在剩下的矩阵里找，题目会问“第一轮”还是“第几轮后剩几乘几”。</li></ul></div>
- <div class="box tpl"><h3>鞍点 = 纯策略均衡</h3><ol>
+ <div class="box"><h3>鞍点 = 纯策略均衡</h3><ol>
  <li>标出每一行的最小值（行玩家的保底）。</li>
  <li>标出每一列的最大值（列玩家的保底）。</li>
  <li>同时是“本行最小”和“本列最大”的格子就是鞍点。若 max(行最小) = min(列最大)，博弈有纯策略解，这个数就是博弈的值。</li>
  <li>多个鞍点的数值一定相同。</li></ol></div>
- <div class="box tpl"><h3>含参数 x 的题</h3><p>对每个格子写出它成为鞍点的条件（关于 x 的不等式），然后合并区间。端点处往往同时满足两个格子 → “多个鞍点”。</p></div>`,
+ <div class="box"><h3>含参数 x 的题</h3><p>对每个格子写出它成为鞍点的条件（关于 x 的不等式），然后合并区间。端点处往往同时满足两个格子 → “多个鞍点”。</p></div>`,
  qs:[
  {stem:`零和博弈（行玩家收益）：<div class="tw"><table><tr><th></th><th>b₁</th><th>b₂</th><th>b₃</th><th>b₄</th></tr><tr><th>a₁</th><td>3</td><td>−1</td><td>2</td><td>0</td></tr><tr><th>a₂</th><td>4</td><td>1</td><td>2</td><td>1</td></tr><tr><th>a₃</th><td>−2</td><td>0</td><td>5</td><td>−3</td></tr><tr><th>a₄</th><td>4</td><td>1</td><td>3</td><td>1</td></tr></table></div>第一轮中，行玩家哪些策略被弱占优？`,
   opts:['只有 a₁','只有 a₂','a₁ 和 a₂','只有 a₃','都没有'],a:2,
@@ -439,12 +475,12 @@ var MODS=[
  id:'ce', name:'确定性等价与风险溢价（给定效用函数）', stars:3, n:11, share:'≈9%', weeks:'第 5 周',
  how:'每年 3–4 题：给一个两结果彩票和 u(x)=log(x+c)、exp(1+x/k)、log₂(x+1)、2ˣ 之类，问 CE 和 RP，或只问 RP 的正负。',
  know:`
- <div class="box tpl"><h3>三步算</h3><ol>
+ <div class="box"><h3>三步算</h3><ol>
  <li>EMV = Σ pᵢ·xᵢ</li>
  <li>EU = Σ pᵢ·u(xᵢ)</li>
  <li>CE = u⁻¹(EU)，RP = EMV − CE</li></ol>
  <p>常用反函数：u = ln(x+c) ⇒ CE = e^EU − c；u = exp(x/k) ⇒ CE = k·ln(EU)；u = log₂(x+1) ⇒ CE = 2^EU − 1；u = √x ⇒ CE = EU²。</p></div>
- <div class="box tpl"><h3>不用算就能判断的</h3><ul>
+ <div class="box"><h3>不用算就能判断的</h3><ul>
  <li>u 凹（log、√）⇒ 风险厌恶 ⇒ RP &gt; 0。</li>
  <li>u 凸（exp、2ˣ、x²）⇒ 风险爱好 ⇒ RP &lt; 0。</li>
  <li>u 线性 ⇒ RP = 0。</li>
@@ -468,12 +504,12 @@ var MODS=[
  id:'bayes', name:'贝叶斯更新与信息价值', stars:3, n:10, share:'≈8%', weeks:'第 4、7 周',
  how:'2023 年整组 6 题（找 Frodo）：无信息时怎么选 → 完全信息的价值 → 有拖延代价时值不值 → 不完美信息的后验 → 综合决策。2024 有一题条件概率性质。',
  know:`
- <div class="box tpl"><h3>信息价值的标准流程</h3><ol>
+ <div class="box"><h3>信息价值的标准流程</h3><ol>
  <li>无信息：用先验算每个行动的期望，取最优 → V₀。</li>
  <li>完全信息：每个状态都选对，按先验加权 → V_PI。EVPI = V_PI − V₀。</li>
  <li>不完美信息：先算 P(信号)，再用贝叶斯求每个信号下的后验，每个信号下选最优，再按 P(信号) 加权 → V_SI。</li>
  <li>收集信息有代价（时间、成功率打折、费用）：比较 “V_SI 扣除代价” 与 V₀。</li></ol></div>
- <div class="box tpl"><h3>贝叶斯</h3><p class="mono">P(H|E) = P(E|H)P(H) / [P(E|H)P(H) + P(E|¬H)P(¬H)]</p><p>性质：P(B|A) &gt; P(B) ⇔ P(A|B) &gt; P(A)（两者都等价于 P(A∩B) &gt; P(A)P(B)）。</p></div>`,
+ <div class="box"><h3>贝叶斯</h3><p class="mono">P(H|E) = P(E|H)P(H) / [P(E|H)P(H) + P(E|¬H)P(¬H)]</p><p>性质：P(B|A) &gt; P(B) ⇔ P(A|B) &gt; P(A)（两者都等价于 P(A∩B) &gt; P(A)P(B)）。</p></div>`,
  qs:[
  {stem:'<b>情境</b>：无人机掉在 A 谷或 B 谷，先验 P(A)=0.6。你只能搜一个谷，搜对就一定找到（效用 1），搜错效用 0。不收集信息时，最优选择和期望效用是：',
   opts:['搜 A，0.6','搜 B，0.4','掷硬币，0.5','搜 A，1','搜 B，0.6'],a:0,exp:'搜 A 的期望 0.6，搜 B 的期望 0.4。'},
@@ -492,7 +528,7 @@ var MODS=[
  id:'risk', name:'Bayes 决策与概率建模', stars:2, n:0, share:'quiz 常见', weeks:'第 4 周',
  how:'期末里分散出现（2024 冰淇淋题），quiz 题库里较多：期望值建模、Bayes 值与 Maximin 值比较、该不该猜选择题。',
  know:`
- <div class="box tpl"><h3>要点</h3><ul>
+ <div class="box"><h3>要点</h3><ul>
  <li>Bayes 规则：给定概率，选期望值最大的行动；它的期望值叫 Bayes 值。</li>
  <li>对任意概率分布：Bayes 值 ≥ Maximin 值（Maximin 行动的期望不低于它的最坏值，Bayes 行动的期望又不低于它）。</li>
  <li>无差别概率：令两个行动的期望相等，解出 p。</li>
